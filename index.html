@@ -3,711 +3,945 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FTCloud Company — Open Source Projects</title>
-  <!-- Font Awesome 6 (free) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>FTCloud Company — Open Source & Privacy Tools</title>
+  <meta name="description" content="FTCloud Company builds open-source, privacy-focused tools from Portugal. Creators of Frost Client (Minecraft) and Private Browser.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
+    :root {
+      /* Colors */
+      --bg-base: #050608;
+      --bg-surface: #0d1117;
+      --bg-surface-hover: #161b22;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+      --brand-blue: #3b82f6;
+      --brand-blue-glow: rgba(59, 130, 246, 0.4);
+      --brand-purple: #8b5cf6;
+      --brand-orange: #f97316;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --glass-bg: rgba(13, 17, 23, 0.7);
+      
+      /* Layout */
+      --max-width: 1200px;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0b0d10;
-      color: #eef2f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
       line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* suavizar carregamento de fonte */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    /* Background Effects */
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--brand-blue-glow) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.5;
     }
 
-    /* header / nav */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    .bg-glow.top-left {
+      top: -200px;
+      left: -200px;
     }
 
-    .logo {
-      font-weight: 700;
-      font-size: 1.8rem;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #a0d8ff, #6aa9ff);
+    .bg-glow.center-right {
+      top: 40%;
+      right: -300px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.2;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .logo span {
-      font-weight: 400;
-      font-size: 1rem;
-      background: none;
-      -webkit-text-fill-color: #b0c4de;
-      color: #b0c4de;
-      margin-left: 6px;
+    /* Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo i {
+      color: var(--brand-blue);
     }
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 32px;
+      align-items: center;
     }
 
     .nav-links a {
-      color: #b8c7d9;
+      color: var(--text-muted);
       text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
       font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: #ffffff;
+      color: var(--text-main);
     }
 
-    /* hero */
+    .btn-nav {
+      background: var(--border-strong);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--text-main);
+      color: var(--bg-base);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
     .hero {
-      padding: 4.5rem 0 3.5rem;
+      padding: 160px 0 100px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 2rem;
+      text-align: center;
     }
 
-    .hero-content {
-      flex: 1 1 300px;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 24px;
     }
 
     .hero h1 {
-      font-size: 3.2rem;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
       font-weight: 700;
-      line-height: 1.2;
       letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 .highlight {
-      background: linear-gradient(145deg, #7ab7ff, #3f8cff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      max-width: 900px;
+      margin-bottom: 24px;
     }
 
     .hero p {
-      font-size: 1.2rem;
-      color: #9eb0c7;
-      max-width: 540px;
-      margin-bottom: 2rem;
-    }
-
-    .badge-open-source {
-      display: inline-block;
-      background: rgba(64, 158, 255, 0.12);
-      border: 1px solid rgba(64, 158, 255, 0.3);
-      color: #8ac0ff;
-      padding: 0.4rem 1rem;
-      border-radius: 40px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      margin-bottom: 1.2rem;
+      font-size: clamp(1.1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 40px;
     }
 
     .hero-actions {
       display: flex;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 1rem;
+      justify-content: center;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.8rem;
-      border-radius: 60px;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
       font-weight: 600;
+      font-size: 1rem;
       text-decoration: none;
-      font-size: 0.95rem;
-      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
-      border: 1px solid transparent;
+      transition: all 0.2s ease;
       cursor: pointer;
+      border: 1px solid transparent;
     }
 
     .btn-primary {
-      background: #3f8cff;
-      color: #ffffff;
-      box-shadow: 0 8px 20px -6px rgba(63, 140, 255, 0.4);
+      background: var(--text-main);
+      color: var(--bg-base);
     }
 
     .btn-primary:hover {
-      background: #5c9dff;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 24px -8px rgba(63, 140, 255, 0.5);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #eef2f5;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: #d1d5db;
       transform: translateY(-2px);
     }
 
-    .btn-donate {
-      background: #f7931a;
-      color: #0b0d10;
-      font-weight: 700;
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
     }
 
-    .btn-donate:hover {
-      background: #ffa62f;
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px -8px rgba(247, 147, 26, 0.5);
     }
 
-    /* stats / most visited */
+    /* Stats Section */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1.5rem;
-      margin: 2.5rem 0 4rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 80px;
     }
 
     .stat-card {
-      background: #14181e;
-      border-radius: 24px;
-      padding: 1.8rem 1.2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      transition: border 0.2s, background 0.2s;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-blue), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .stat-card:hover {
-      border-color: rgba(63, 140, 255, 0.3);
-      background: #181e26;
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
     }
 
     .stat-label {
       font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #8899aa;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
       font-weight: 600;
+      margin-bottom: 12px;
     }
 
     .stat-value {
-      font-size: 2.2rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
       font-weight: 700;
-      margin: 0.5rem 0 0.2rem;
-      color: #ffffff;
+      color: var(--text-main);
+      margin-bottom: 8px;
     }
 
-    .stat-detail {
+    .stat-desc {
       font-size: 0.9rem;
-      color: #9ab0c9;
+      color: var(--text-muted);
     }
 
-    .badge-mini {
-      background: #2a6df4;
-      color: white;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.2rem 0.7rem;
-      border-radius: 20px;
-      display: inline-block;
-      margin-top: 8px;
-      letter-spacing: 0.3px;
-    }
-
-    /* section titles */
-    .section-title {
+    .stat-icon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
       font-size: 2rem;
+      color: rgba(255, 255, 255, 0.03);
+      z-index: 0;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
+      margin-bottom: 16px;
     }
 
-    .section-sub {
-      color: #9eb0c7;
-      max-width: 640px;
-      margin-bottom: 2.5rem;
+    .section-header p {
+      color: var(--text-muted);
       font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
     }
 
-    /* project cards */
+    /* Projects Section */
+    .projects-section {
+      padding: 80px 0;
+    }
+
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-bottom: 4rem;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 32px;
     }
 
     .project-card {
-      background: #14181e;
-      border-radius: 28px;
-      padding: 2rem;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      transition: transform 0.2s, border 0.2s, box-shadow 0.2s;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 40px;
       display: flex;
       flex-direction: column;
+      transition: all 0.3s ease;
+      position: relative;
     }
 
     .project-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(63, 140, 255, 0.3);
-      box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.6);
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.7);
+      transform: translateY(-4px);
+    }
+
+    .project-badge {
+      position: absolute;
+      top: -12px;
+      left: 32px;
+      background: var(--brand-blue);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 12px var(--brand-blue-glow);
     }
 
     .project-icon {
-      font-size: 2.2rem;
-      margin-bottom: 1.2rem;
-      color: #3f8cff;
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-subtle);
     }
+
+    .project-card:nth-child(1) .project-icon { color: #60a5fa; }
+    .project-card:nth-child(2) .project-icon { color: #c084fc; }
 
     .project-card h3 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
+      font-size: 1.75rem;
+      margin-bottom: 12px;
     }
 
-    .project-meta {
+    .project-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      margin: 0.75rem 0 1rem;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .tag {
-      background: rgba(63, 140, 255, 0.12);
-      color: #8ac0ff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.9rem;
-      border-radius: 30px;
-      border: 1px solid rgba(63, 140, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
     }
 
-    .project-description {
-      color: #b8c7d9;
-      margin-bottom: 1.5rem;
-      flex: 1;
+    .project-desc {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      flex-grow: 1;
+      font-size: 1rem;
     }
 
     .project-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      color: #8ac0ff;
+      gap: 8px;
+      color: var(--brand-blue);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      border-bottom: 1px dashed rgba(63, 140, 255, 0.3);
-      align-self: flex-start;
-      transition: gap 0.2s, color 0.2s;
+      font-size: 1rem;
+      transition: gap 0.2s ease;
     }
 
     .project-link:hover {
-      gap: 0.8rem;
-      color: #aad0ff;
+      gap: 12px;
+      color: #93c5fd;
     }
 
-    .project-link i {
-      font-size: 0.8rem;
-    }
-
-    .most-visited-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #3f8cff, #1e5ed6);
-      color: white;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 0.3rem 0.8rem;
-      border-radius: 30px;
-      margin-bottom: 0.8rem;
-    }
-
-    /* about / dev bio */
+    /* About Section */
     .about-section {
-      background: #101419;
-      border-radius: 32px;
-      padding: 3rem;
-      margin: 3rem 0 4rem;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 80px 0;
     }
 
-    .about-grid {
+    .about-content {
       display: flex;
       flex-wrap: wrap;
-      gap: 3rem;
+      gap: 60px;
       align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 60px;
     }
 
     .about-text {
-      flex: 2 1 340px;
+      flex: 1 1 400px;
     }
 
     .about-text h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      margin-bottom: 24px;
     }
 
     .about-text p {
-      color: #b8c7d9;
-      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 1.1rem;
     }
 
-    .skill-tags {
+    .skills-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
-      margin: 1.8rem 0 0.5rem;
+      gap: 12px;
+      margin-top: 32px;
     }
 
     .skill-tag {
-      background: #1c232c;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: #cbdae9;
-      padding: 0.5rem 1.2rem;
-      border-radius: 40px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
       font-size: 0.9rem;
       font-weight: 500;
+      color: var(--text-main);
     }
 
-    .about-avatar {
-      flex: 1 1 200px;
+    .about-image {
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
 
-    .avatar-icon {
-      font-size: 6rem;
-      color: #2a6df4;
-      opacity: 0.9;
-      background: #1c232c;
-      width: 140px;
-      height: 140px;
+    .avatar-container {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-blue), var(--brand-purple));
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-surface);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      margin: 0 auto 1rem;
-      border: 2px solid rgba(63, 140, 255, 0.3);
+      font-size: 5rem;
+      color: var(--text-main);
     }
 
-    .about-avatar .name {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #ffffff;
+    .about-image h4 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
     }
 
-    .about-avatar .role {
-      color: #8899aa;
-      font-size: 0.9rem;
+    .about-image p {
+      color: var(--brand-blue);
+      font-weight: 500;
     }
 
-    /* donation box */
+    /* Donation Section */
+    .donation-section {
+      padding: 40px 0 100px;
+    }
+
     .donation-box {
-      background: linear-gradient(135deg, #141c26, #0f141b);
-      border-radius: 32px;
-      padding: 2.5rem 3rem;
+      background: linear-gradient(to right, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.02));
+      border: 1px solid rgba(249, 115, 22, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 48px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 2rem;
-      border: 1px solid rgba(247, 147, 26, 0.2);
-      margin: 2rem 0 4rem;
+      gap: 32px;
     }
 
-    .donation-text h3 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
+    .donation-text h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
     }
 
     .donation-text p {
-      color: #9eb0c7;
+      color: var(--text-muted);
       max-width: 500px;
     }
 
-    .btn-donate-large {
-      background: #f7931a;
-      color: #0b0d10;
-      padding: 1rem 2.5rem;
+    .btn-donate {
+      background: var(--brand-orange);
+      color: white;
+      padding: 16px 32px;
+      border-radius: var(--radius-full);
       font-size: 1.1rem;
       font-weight: 700;
-      border-radius: 60px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.8rem;
-      transition: background 0.2s, transform 0.15s;
-      white-space: nowrap;
+      gap: 10px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
     }
 
-    .btn-donate-large:hover {
-      background: #ffb84d;
-      transform: scale(1.02);
+    .btn-donate:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(249, 115, 22, 0.5);
     }
 
-    /* footer */
+    /* Footer */
     footer {
-      margin-top: auto;
-      padding: 2rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
       text-align: center;
-      color: #7a8b9f;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-logo i {
+      color: var(--brand-blue);
+    }
+
+    .footer-text {
+      color: var(--text-muted);
       font-size: 0.9rem;
     }
 
-    footer a {
-      color: #8ac0ff;
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
       text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
     }
 
-    footer a:hover {
-      text-decoration: underline;
+    .footer-links a:hover {
+      color: var(--text-main);
     }
 
-    /* responsive */
-    @media (max-width: 700px) {
-      .hero h1 {
-        font-size: 2.4rem;
-      }
-      .navbar {
-        flex-direction: column;
-        gap: 1rem;
-      }
+    /* Responsive */
+    @media (max-width: 768px) {
       .nav-links {
-        gap: 1.5rem;
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-surface);
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid var(--border-subtle);
       }
-      .about-section {
-        padding: 2rem;
+
+      .nav-links.active {
+        display: flex;
       }
-      .donation-box {
-        padding: 2rem;
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero {
+        padding: 120px 0 60px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        padding: 32px;
         flex-direction: column;
         text-align: center;
       }
-      .donation-text p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
 
-    @media (max-width: 480px) {
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .btn {
+      .donation-box {
+        padding: 32px;
+        text-align: center;
         justify-content: center;
+      }
+
+      .donation-text p {
+        margin: 0 auto;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- navigation -->
-    <nav class="navbar">
-      <div class="logo">FTCloud<span>Company</span></div>
-      <div class="nav-links">
+
+  <!-- Background Effects -->
+  <div class="bg-glow top-left"></div>
+  <div class="bg-glow center-right"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i class="fa-brands fa-cloudflare"></i> FTCloud
+      </a>
+      
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
-        <a href="#donate">Donate</a>
-      </div>
-    </nav>
+        <a href="#donate" class="btn-nav">Support Us</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- hero -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="badge-open-source">
-          <i class="fas fa-code-branch" style="margin-right: 6px;"></i> 100% open source
+  <!-- Hero Section -->
+  <main>
+    <section class="hero container">
+      <div class="badge">
+        <i class="fas fa-code-branch"></i> 100% Open Source
+      </div>
+      <h1>Building <span class="gradient-text">privacy-first</span> software from Portugal.</h1>
+      <p>
+        FTCloud Company creates transparent, community-driven tools. Founded by Joaquim Ribeiro, we focus on gaming clients, web privacy, and open-source excellence.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          Explore Projects <i class="fas fa-arrow-down"></i>
+        </a>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" class="btn btn-secondary">
+          <i class="fab fa-paypal"></i> Donate
+        </a>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <i class="fas fa-eye stat-icon"></i>
+          <div class="stat-label">Most Visited</div>
+          <div class="stat-value">Frost Client</div>
+          <div class="stat-desc">#1 community favourite</div>
         </div>
-        <h1>
-          Building <span class="highlight">open‑source</span> tools from Portugal.
-        </h1>
-        <p>
-          FTCloud Company creates privacy‑focused software and gaming tools.
-          Founded by Joaquim Ribeiro, every project is transparent and community‑driven.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fas fa-arrow-down"></i> Explore projects
-          </a>
-          <a href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            <i class="fas fa-heart"></i> Support us
-          </a>
+        <div class="stat-card">
+          <i class="fas fa-chart-line stat-icon"></i>
+          <div class="stat-label">Most Views</div>
+          <div class="stat-value">Frost Client</div>
+          <div class="stat-desc">Highest engagement</div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-users stat-icon"></i>
+          <div class="stat-label">Most People</div>
+          <div class="stat-value">800+ Players</div>
+          <div class="stat-desc">Active daily users</div>
         </div>
       </div>
     </section>
 
-    <!-- stat cards: most visited, most views, most people -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Most Visited</div>
-        <div class="stat-value">Frost Client</div>
-        <div class="stat-detail">Minecraft client & launcher</div>
-        <span class="badge-mini">#1 project</span>
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section container">
+      <div class="section-header">
+        <h2>Open Source Projects</h2>
+        <p>Everything we build is publicly available. Contribute, fork, or just use them.</p>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Most Views</div>
-        <div class="stat-value">Frost Client</div>
-        <div class="stat-detail">800+ active players</div>
-        <span class="badge-mini">🔥 trending</span>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Most People</div>
-        <div class="stat-value">Frost Client</div>
-        <div class="stat-detail">community favourite</div>
-        <span class="badge-mini">👥 800+</span>
-      </div>
-    </div>
-
-    <!-- projects -->
-    <section id="projects">
-      <h2 class="section-title">Open‑source projects</h2>
-      <p class="section-sub">
-        Everything we build is publicly available. Contribute, fork, or just use them.
-      </p>
 
       <div class="projects-grid">
-        <!-- Frost Client -->
-        <div class="project-card">
-          <div class="most-visited-badge"><i class="fas fa-crown" style="margin-right: 5px;"></i> Most visited</div>
-          <div class="project-icon"><i class="fas fa-cube"></i></div>
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-badge">Most Visited</div>
+          <div class="project-icon">
+            <i class="fas fa-cube"></i>
+          </div>
           <h3>Frost Client</h3>
-          <div class="project-meta">
+          <div class="project-tags">
             <span class="tag">Minecraft</span>
             <span class="tag">Launcher</span>
-            <span class="tag">800+ players</span>
+            <span class="tag">Gaming</span>
           </div>
-          <p class="project-description">
-            A powerful Minecraft client and launcher built for performance and community.
-            With over 800 active players, it's the flagship project of FTCloud Company.
+          <p class="project-desc">
+            A powerful Minecraft client and launcher built for performance and community. With over 800 active players, it's the flagship project of FTCloud Company.
           </p>
           <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer" class="project-link">
             eu.frostclient.org <i class="fas fa-arrow-up-right-from-square"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- Private Browser -->
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-shield-halved"></i></div>
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-icon">
+            <i class="fas fa-shield-halved"></i>
+          </div>
           <h3>Private Browser</h3>
-          <div class="project-meta">
+          <div class="project-tags">
             <span class="tag">Privacy</span>
             <span class="tag">Adblock</span>
-            <span class="tag">Open source</span>
+            <span class="tag">Web</span>
           </div>
-          <p class="project-description">
-            A privacy‑focused browser with built‑in adblocking. It blocks most ads,
-            and we're constantly improving the filters. Your data stays yours.
+          <p class="project-desc">
+            A privacy-focused browser with built-in adblocking. It blocks most ads, and we're constantly improving the filters. Your data stays yours.
           </p>
           <a href="https://github.com/joafine-sudo/Browser/releases/tag/browser" target="_blank" rel="noopener noreferrer" class="project-link">
-            GitHub release <i class="fas fa-arrow-up-right-from-square"></i>
+            GitHub Release <i class="fas fa-arrow-up-right-from-square"></i>
           </a>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- about / dev bio -->
-    <section id="about" class="about-section">
-      <div class="about-grid">
+    <!-- About Section -->
+    <section id="about" class="about-section container">
+      <div class="about-content">
         <div class="about-text">
-          <h2>Joaquim Ribeiro</h2>
+          <h2>Meet the Developer</h2>
           <p>
-            Developer and founder of FTCloud Company, based in Portugal.
-            Joaquim builds open‑source software with a focus on privacy,
-            gaming, and community tools. Every line of code is public,
-            and every project is free to use, modify, and share.
+            Joaquim Ribeiro is the founder and lead developer of FTCloud Company, based in Portugal. He is passionate about building open-source software with a focus on privacy, gaming, and community tools.
           </p>
           <p>
-            <i class="fas fa-code" style="color: #3f8cff; margin-right: 8px;"></i>
-            Languages: C#, Python, HTML/PHP, Rust, JavaScript, TypeScript.
+            Every project is free to use, modify, and share. Joaquim actively maintains these projects and engages with the community to ensure they remain transparent and useful.
           </p>
-          <div class="skill-tags">
+          
+          <div class="skills-grid">
             <span class="skill-tag">C#</span>
             <span class="skill-tag">Python</span>
-            <span class="skill-tag">HTML/PHP</span>
+            <span class="skill-tag">HTML / PHP</span>
             <span class="skill-tag">Rust</span>
             <span class="skill-tag">JavaScript</span>
             <span class="skill-tag">TypeScript</span>
           </div>
         </div>
-        <div class="about-avatar">
-          <div class="avatar-icon">
-            <i class="fas fa-user-astronaut"></i>
+        <div class="about-image">
+          <div class="avatar-container">
+            <div class="avatar">
+              <i class="fas fa-user-astronaut"></i>
+            </div>
           </div>
-          <div class="name">Joaquim Ribeiro</div>
-          <div class="role">Founder & Developer</div>
+          <h4>Joaquim Ribeiro</h4>
+          <p>Founder & Developer</p>
         </div>
       </div>
     </section>
 
-    <!-- donation -->
-    <section id="donate" class="donation-box">
-      <div class="donation-text">
-        <h3>Support open source ❤️</h3>
-        <p>
-          Your donation helps keep servers running, improves tools, and supports
-          independent development. Every contribution matters.
-        </p>
+    <!-- Donation Section -->
+    <section id="donate" class="donation-section container">
+      <div class="donation-box">
+        <div class="donation-text">
+          <h2>Support Open Source ❤️</h2>
+          <p>
+            Your donation helps keep servers running, improves tools, and supports independent development. Every contribution matters and is greatly appreciated.
+          </p>
+        </div>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer" class="btn-donate">
+          <i class="fab fa-paypal"></i> Donate via PayPal
+        </a>
       </div>
-      <a href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer" class="btn-donate-large">
-        <i class="fab fa-paypal"></i> Donate via PayPal
-      </a>
     </section>
+  </main>
 
-    <!-- footer -->
-    <footer>
-      <p>
-        © 2025 FTCloud Company — built in Portugal 🇵🇹.
-        All projects are <a href="#" style="cursor: default;">open source</a>.
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <i class="fa-brands fa-cloudflare"></i> FTCloud Company
+      </div>
+      <p class="footer-text">
+        © 2026 FTCloud Company — Built with ❤️ in Portugal. All projects are open source.
       </p>
-    </footer>
-  </div>
+      <div class="footer-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#donate">Donate</a>
+        <a href="https://github.com/joafine-sudo" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
-  <!-- pequeno script para smooth scroll e feedback (opcional) -->
   <script>
-    (function() {
-      // smooth scroll para links internos
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          const href = this.getAttribute('href');
-          if (href === "#") return;
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-      // log de boas-vindas (brincadeira)
-      console.log('%c FTCloud Company — open source from Portugal ', 'background: #3f8cff; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold;');
-    })();
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      if (navLinks.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const headerOffset = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Simple entrance animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Apply initial styles and observe elements
+    document.querySelectorAll('.stat-card, .project-card, .about-content, .donation-box').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
   </script>
 </body>
 </html>
