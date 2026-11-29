@@ -467,7 +467,6 @@
             <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer" class="project-link">
               eu.frostclient.org <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
-            <!-- Links Adicionados (YouTube e GitHub do Frost Client) -->
             <a href="https://www.youtube.com/@frostclient-q4i" target="_blank" rel="noopener noreferrer" class="project-link secondary">
               <i class="fab fa-youtube" style="color: #ff0000;"></i> YouTube Channel
             </a>
@@ -624,31 +623,32 @@
       observer.observe(el);
     });
 
-    // --- DISCORD LIVE COUNTER INTEGRATION ---
+    // --- DISCORD TOTAL MEMBERS COUNTER ---
     const DISCORD_SERVER_ID = "1467758501261611136"; 
     const discordCountEl = document.getElementById('discordCount');
 
     async function fetchDiscordCount() {
       try {
-        const response = await fetch(`https://discord.com/api/guilds/${DISCORD_SERVER_ID}/widget.json`);
+        // Usa a API do DiscordLookup para pegar o total de membros
+        const response = await fetch(`https://discordlookup.mesavirep.xyz/v1/guild/${DISCORD_SERVER_ID}`);
         
-        if (!response.ok) throw new Error("Widget not enabled");
+        if (!response.ok) throw new Error("Failed to fetch from Discord Lookup API");
         
         const data = await response.json();
         
-        let totalPeople = 0;
-        if (data.presence_count) {
-          totalPeople = data.presence_count;
-        } else if (data.approximate_member_count) {
-          totalPeople = data.approximate_member_count;
-        }
+        // Pega o número total de membros do servidor
+        const totalMembers = data.member_count || data.approximate_member_count || 0;
 
-        if (totalPeople > 0) {
-          const count = Math.floor(totalPeople / 100) * 100;
+        if (totalMembers > 0) {
+          // Arredonda para baixo (ex: 863 -> 800, 950 -> 900)
+          const count = Math.floor(totalMembers / 100) * 100;
           discordCountEl.textContent = `+${count}`;
+        } else {
+          discordCountEl.textContent = "+800";
         }
       } catch (error) {
-        console.warn("Discord API blocked or widget disabled. Using fallback (+800).");
+        console.warn("Erro ao buscar membros do Discord. Usando fallback (+800).", error);
+        discordCountEl.textContent = "+800";
       }
     }
 
