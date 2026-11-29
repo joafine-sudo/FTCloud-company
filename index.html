@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FTCloud Company — Open Source Projects</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b0d10;
+      color: #eef2f5;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* suavizar carregamento de fonte */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #a0d8ff, #6aa9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo span {
+      font-weight: 400;
+      font-size: 1rem;
+      background: none;
+      -webkit-text-fill-color: #b0c4de;
+      color: #b0c4de;
+      margin-left: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: #b8c7d9;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(145deg, #7ab7ff, #3f8cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #9eb0c7;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .badge-open-source {
+      display: inline-block;
+      background: rgba(64, 158, 255, 0.12);
+      border: 1px solid rgba(64, 158, 255, 0.3);
+      color: #8ac0ff;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #3f8cff;
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(63, 140, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #5c9dff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -8px rgba(63, 140, 255, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #eef2f5;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-donate {
+      background: #f7931a;
+      color: #0b0d10;
+      font-weight: 700;
+    }
+
+    .btn-donate:hover {
+      background: #ffa62f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(247, 147, 26, 0.5);
+    }
+
+    /* stats / most visited */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0 4rem;
+    }
+
+    .stat-card {
+      background: #14181e;
+      border-radius: 24px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: border 0.2s, background 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(63, 140, 255, 0.3);
+      background: #181e26;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8899aa;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 0.5rem 0 0.2rem;
+      color: #ffffff;
+    }
+
+    .stat-detail {
+      font-size: 0.9rem;
+      color: #9ab0c9;
+    }
+
+    .badge-mini {
+      background: #2a6df4;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: #9eb0c7;
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* project cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .project-card {
+      background: #14181e;
+      border-radius: 28px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform 0.2s, border 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(63, 140, 255, 0.3);
+      box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.6);
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      color: #3f8cff;
+    }
+
+    .project-card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .tag {
+      background: rgba(63, 140, 255, 0.12);
+      color: #8ac0ff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      border: 1px solid rgba(63, 140, 255, 0.2);
+    }
+
+    .project-description {
+      color: #b8c7d9;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #8ac0ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed rgba(63, 140, 255, 0.3);
+      align-self: flex-start;
+      transition: gap 0.2s, color 0.2s;
+    }
+
+    .project-link:hover {
+      gap: 0.8rem;
+      color: #aad0ff;
+    }
+
+    .project-link i {
+      font-size: 0.8rem;
+    }
+
+    .most-visited-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #3f8cff, #1e5ed6);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      margin-bottom: 0.8rem;
+    }
+
+    /* about / dev bio */
+    .about-section {
+      background: #101419;
+      border-radius: 32px;
+      padding: 3rem;
+      margin: 3rem 0 4rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 2 1 340px;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: #b8c7d9;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    .skill-tag {
+      background: #1c232c;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #cbdae9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .about-avatar {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .avatar-icon {
+      font-size: 6rem;
+      color: #2a6df4;
+      opacity: 0.9;
+      background: #1c232c;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid rgba(63, 140, 255, 0.3);
+    }
+
+    .about-avatar .name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .about-avatar .role {
+      color: #8899aa;
+      font-size: 0.9rem;
+    }
+
+    /* donation box */
+    .donation-box {
+      background: linear-gradient(135deg, #141c26, #0f141b);
+      border-radius: 32px;
+      padding: 2.5rem 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      border: 1px solid rgba(247, 147, 26, 0.2);
+      margin: 2rem 0 4rem;
+    }
+
+    .donation-text h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .donation-text p {
+      color: #9eb0c7;
+      max-width: 500px;
+    }
+
+    .btn-donate-large {
+      background: #f7931a;
+      color: #0b0d10;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-donate-large:hover {
+      background: #ffb84d;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    footer {
+      margin-top: auto;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      color: #7a8b9f;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #8ac0ff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.5rem;
+      }
+      .about-section {
+        padding: 2rem;
+      }
+      .donation-box {
+        padding: 2rem;
+        flex-direction: column;
+        text-align: center;
+      }
+      .donation-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">FTCloud<span>Company</span></div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#donate">Donate</a>
+      </div>
+    </nav>
+
+    <!-- hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge-open-source">
+          <i class="fas fa-code-branch" style="margin-right: 6px;"></i> 100% open source
+        </div>
+        <h1>
+          Building <span class="highlight">open‑source</span> tools from Portugal.
+        </h1>
+        <p>
+          FTCloud Company creates privacy‑focused software and gaming tools.
+          Founded by Joaquim Ribeiro, every project is transparent and community‑driven.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-arrow-down"></i> Explore projects
+          </a>
+          <a href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fas fa-heart"></i> Support us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- stat cards: most visited, most views, most people -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Most Visited</div>
+        <div class="stat-value">Frost Client</div>
+        <div class="stat-detail">Minecraft client & launcher</div>
+        <span class="badge-mini">#1 project</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Most Views</div>
+        <div class="stat-value">Frost Client</div>
+        <div class="stat-detail">800+ active players</div>
+        <span class="badge-mini">🔥 trending</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Most People</div>
+        <div class="stat-value">Frost Client</div>
+        <div class="stat-detail">community favourite</div>
+        <span class="badge-mini">👥 800+</span>
+      </div>
+    </div>
+
+    <!-- projects -->
+    <section id="projects">
+      <h2 class="section-title">Open‑source projects</h2>
+      <p class="section-sub">
+        Everything we build is publicly available. Contribute, fork, or just use them.
+      </p>
+
+      <div class="projects-grid">
+        <!-- Frost Client -->
+        <div class="project-card">
+          <div class="most-visited-badge"><i class="fas fa-crown" style="margin-right: 5px;"></i> Most visited</div>
+          <div class="project-icon"><i class="fas fa-cube"></i></div>
+          <h3>Frost Client</h3>
+          <div class="project-meta">
+            <span class="tag">Minecraft</span>
+            <span class="tag">Launcher</span>
+            <span class="tag">800+ players</span>
+          </div>
+          <p class="project-description">
+            A powerful Minecraft client and launcher built for performance and community.
+            With over 800 active players, it's the flagship project of FTCloud Company.
+          </p>
+          <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer" class="project-link">
+            eu.frostclient.org <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <!-- Private Browser -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>Private Browser</h3>
+          <div class="project-meta">
+            <span class="tag">Privacy</span>
+            <span class="tag">Adblock</span>
+            <span class="tag">Open source</span>
+          </div>
+          <p class="project-description">
+            A privacy‑focused browser with built‑in adblocking. It blocks most ads,
+            and we're constantly improving the filters. Your data stays yours.
+          </p>
+          <a href="https://github.com/joafine-sudo/Browser/releases/tag/browser" target="_blank" rel="noopener noreferrer" class="project-link">
+            GitHub release <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- about / dev bio -->
+    <section id="about" class="about-section">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Joaquim Ribeiro</h2>
+          <p>
+            Developer and founder of FTCloud Company, based in Portugal.
+            Joaquim builds open‑source software with a focus on privacy,
+            gaming, and community tools. Every line of code is public,
+            and every project is free to use, modify, and share.
+          </p>
+          <p>
+            <i class="fas fa-code" style="color: #3f8cff; margin-right: 8px;"></i>
+            Languages: C#, Python, HTML/PHP, Rust, JavaScript, TypeScript.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">HTML/PHP</span>
+            <span class="skill-tag">Rust</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">TypeScript</span>
+          </div>
+        </div>
+        <div class="about-avatar">
+          <div class="avatar-icon">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <div class="name">Joaquim Ribeiro</div>
+          <div class="role">Founder & Developer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- donation -->
+    <section id="donate" class="donation-box">
+      <div class="donation-text">
+        <h3>Support open source ❤️</h3>
+        <p>
+          Your donation helps keep servers running, improves tools, and supports
+          independent development. Every contribution matters.
+        </p>
+      </div>
+      <a href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer" class="btn-donate-large">
+        <i class="fab fa-paypal"></i> Donate via PayPal
+      </a>
+    </section>
+
+    <!-- footer -->
+    <footer>
+      <p>
+        © 2025 FTCloud Company — built in Portugal 🇵🇹.
+        All projects are <a href="#" style="cursor: default;">open source</a>.
+      </p>
+    </footer>
+  </div>
+
+  <!-- pequeno script para smooth scroll e feedback (opcional) -->
+  <script>
+    (function() {
+      // smooth scroll para links internos
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // log de boas-vindas (brincadeira)
+      console.log('%c FTCloud Company — open source from Portugal ', 'background: #3f8cff; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold;');
+    })();
+  </script>
+</body>
+</html>
