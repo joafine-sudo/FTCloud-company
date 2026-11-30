@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b12">
-  <title>FTCloud Company — Open-source software, built with purpose</title>
-  <meta name="description" content="FTCloud Company builds community-driven software, including Frost Client and Private Browser. Discover our projects and get in touch.">
+  <title id="metaTitle">FTCloud Company — Software open-source, feito com propósito</title>
+  <meta id="metaDesc" name="description" content="A FTCloud Company cria software orientado pela comunidade, incluindo o Frost Client e o Private Browser.">
   <meta property="og:title" content="FTCloud Company">
-  <meta property="og:description" content="Open-source projects, thoughtful software, and community-first development.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,17 +15,12 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080b12;
-      --surface: #0e1420;
-      --surface-2: #121b2a;
-      --text: #f3f6fc;
-      --muted: #9ba8bd;
-      --blue: #79aaff;
-      --purple: #b6a0ff;
+      --bg: #080b12; --surface: #0e1420; --surface-2: #121b2a;
+      --text: #f3f6fc; --muted: #9ba8bd;
+      --blue: #79aaff; --purple: #b6a0ff; --teal: #7fe3d1;
       --line: rgba(255,255,255,.09);
-      --max: 1160px;
-      --radius: 22px;
-      --shadow: 0 24px 70px rgba(0,0,0,.25);
+      --max: 1160px; --radius: 22px;
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -36,148 +30,213 @@
       -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     body::before {
-      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      content: ""; position: fixed; inset: -10% -10% auto auto; z-index: -2; pointer-events: none;
+      width: 120%; height: 120%;
       background:
-        radial-gradient(700px circle at 10% 0%, rgba(65,111,205,.18), transparent 58%),
-        radial-gradient(650px circle at 95% 28%, rgba(130,87,220,.13), transparent 60%);
+        radial-gradient(700px circle at 12% 6%, rgba(65,111,205,.20), transparent 58%),
+        radial-gradient(650px circle at 92% 30%, rgba(130,87,220,.15), transparent 60%),
+        radial-gradient(500px circle at 50% 85%, rgba(85,210,190,.08), transparent 60%);
+      animation: driftBg 22s ease-in-out infinite alternate;
     }
-    a { color: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
+    @keyframes driftBg {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(-2%,2%) scale(1.06); }
+    }
+    a { color: inherit; } button, a { -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
     .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; color: var(--blue);
-      font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
-    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .eyebrow::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulseDot 1.8s ease-in-out infinite; }
+    @keyframes pulseDot { 0%,100% { opacity:.4; transform:scale(.8);} 50% { opacity:1; transform:scale(1.15);} }
     h1, h2, h3, .brand { font-family: "Space Grotesk", sans-serif; letter-spacing: -.035em; }
     h1, h2, h3, p { margin-top: 0; }
     .muted { color: var(--muted); }
     .gradient {
       background: linear-gradient(110deg, #8db9ff 0%, #c0aaff 52%, #8de0e0 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradientMove 6s linear infinite;
     }
+    @keyframes gradientMove { to { background-position: 200% center; } }
+
+    /* progress bar */
+    #scrollBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 80;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--teal)); transition: width .1s linear; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       min-height: 48px; padding: 12px 20px; border-radius: 13px;
       border: 1px solid transparent; text-decoration: none; font-weight: 700;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      position: relative; overflow: hidden;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: translateX(-120%); transition: transform .6s ease; }
+    .btn:hover::after { transform: translateX(120%); }
+    .btn:hover { transform: translateY(-3px); }
     .btn-primary { background: #eaf1ff; color: #0a1020; }
-    .btn-primary:hover { background: white; }
+    .btn-primary:hover { background: white; box-shadow: 0 10px 26px rgba(120,160,255,.28); }
     .btn-secondary { background: rgba(255,255,255,.045); border-color: var(--line); color: var(--text); }
-    .btn-secondary:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
-    .site-header {
-      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line);
-      background: rgba(8,11,18,.78); backdrop-filter: blur(18px);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .btn-secondary:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+
+    .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(8,11,18,.78); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.12rem; font-weight: 700; text-decoration: none; }
-    .brand-mark {
-      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
-      color: #dce8ff; background: linear-gradient(145deg, #243e70, #171d37);
-      border: 1px solid rgba(145,177,255,.24); box-shadow: inset 0 1px rgba(255,255,255,.1);
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #dce8ff;
+      background: linear-gradient(145deg, #243e70, #171d37); border: 1px solid rgba(145,177,255,.24);
+      box-shadow: inset 0 1px rgba(255,255,255,.1); animation: markSpin 9s ease-in-out infinite; }
+    @keyframes markSpin { 0%,100% { transform: rotate(0deg);} 50% { transform: rotate(8deg);} }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { position: relative; color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .nav-links a::after { content:""; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--blue); transition: width .25s ease; }
+    .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { width:100%; }
     .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
     .nav-links .nav-contact { color: var(--text); border: 1px solid var(--line); border-radius: 11px; padding: 9px 14px; }
+    .nav-links .nav-contact::after { display:none; }
+
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: .78rem;
+      padding: 8px 11px; cursor: pointer; transition: background .2s, color .2s; }
+    .lang-switch button.active { background: rgba(121,170,255,.18); color: var(--text); }
+    .lang-switch button:hover { color: var(--text); }
+
     .menu-button { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; width: 44px; height: 44px; font-size: 1.1rem; cursor: pointer; }
-    .hero { padding: 106px 0 70px; text-align: center; }
-    .hero .eyebrow { margin-bottom: 24px; }
+
+    .hero { padding: 100px 0 56px; text-align: center; }
+    .hero .eyebrow { margin-bottom: 24px; justify-content: center; }
     .hero h1 { max-width: 900px; margin: 0 auto 24px; font-size: clamp(2.8rem, 7.5vw, 5.9rem); line-height: 1.02; font-weight: 700; }
     .hero-copy { max-width: 670px; margin: 0 auto; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
     .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 32px 0 24px; }
     .hero-note { display: flex; justify-content: center; align-items: center; gap: 10px; color: #8d9bb2; font-size: .88rem; }
     .hero-note i { color: #82d9b5; }
-    .hero-panel {
-      margin: 60px auto 0; max-width: 900px; padding: 20px; border: 1px solid var(--line);
-      border-radius: 26px; background: linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
-      box-shadow: var(--shadow); text-align: left;
-    }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; max-width: 760px; margin: 46px auto 0; }
+    .stat-pill { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(14,20,32,.6); text-align: center; transition: transform .25s ease, border-color .25s; }
+    .stat-pill:hover { transform: translateY(-4px); border-color: rgba(145,177,255,.3); }
+    .stat-pill strong { display:block; font-family:"Space Grotesk",sans-serif; font-size: 1.5rem; }
+    .stat-pill span { color: var(--muted); font-size: .8rem; }
+
+    .hero-panel { margin: 50px auto 0; max-width: 900px; padding: 20px; border: 1px solid var(--line); border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.015)); box-shadow: var(--shadow); text-align: left; }
     .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 4px 4px 18px; }
     .panel-dots { display: flex; gap: 6px; }
     .panel-dots span { width: 8px; height: 8px; border-radius: 50%; background: #3a4659; }
+    .panel-dots span:nth-child(1) { animation: dotPulse 2.4s infinite; }
+    .panel-dots span:nth-child(2) { animation: dotPulse 2.4s infinite .3s; }
+    .panel-dots span:nth-child(3) { animation: dotPulse 2.4s infinite .6s; }
+    @keyframes dotPulse { 0%,100%{opacity:.4;} 50%{opacity:1; background:#6a8fe0;} }
     .panel-label { color: #8492a8; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
     .panel-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
-    .panel-feature, .panel-mini { border: 1px solid var(--line); border-radius: 18px; background: rgba(7,11,18,.55); padding: 24px; }
+    .panel-feature, .panel-mini { border: 1px solid var(--line); border-radius: 18px; background: rgba(7,11,18,.55); padding: 24px; transition: border-color .25s, transform .25s; }
+    .panel-feature:hover, .panel-mini:hover { border-color: rgba(145,177,255,.35); transform: translateY(-3px); }
     .panel-feature { min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; }
-    .panel-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: #9fc2ff; background: rgba(100,145,235,.12); font-size: 1.35rem; }
+    .panel-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: #9fc2ff; background: rgba(100,145,235,.12); font-size: 1.35rem; animation: floaty 4s ease-in-out infinite; }
+    @keyframes floaty { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-5px);} }
     .panel-feature h3 { font-size: 1.6rem; margin: 18px 0 5px; }
     .panel-feature p, .panel-mini p { margin: 0; color: var(--muted); font-size: .9rem; }
     .panel-side { display: grid; gap: 14px; }
     .panel-mini { display: flex; align-items: center; gap: 15px; }
-    .panel-mini .panel-icon { flex: 0 0 45px; width: 45px; height: 45px; color: #c2adff; background: rgba(154,119,255,.12); }
+    .panel-mini .panel-icon { flex: 0 0 45px; width: 45px; height: 45px; color: #c2adff; background: rgba(154,119,255,.12); animation-delay: .4s; }
     .panel-mini h4 { font-family: "Space Grotesk", sans-serif; margin: 0 0 3px; font-size: 1rem; }
-    section.section { padding: 88px 0; }
+
+    section.section { padding: 86px 0; }
     .section-heading { max-width: 690px; margin: 0 auto 44px; text-align: center; }
-    .section-heading .eyebrow { margin-bottom: 14px; }
+    .section-heading .eyebrow { margin-bottom: 14px; justify-content: center; }
     .section-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.12; margin-bottom: 15px; }
     .section-heading p { color: var(--muted); font-size: 1.05rem; margin-bottom: 0; }
+
     .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
     .project-card {
-      position: relative; overflow: hidden; display: flex; flex-direction: column;
-      padding: 30px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(18,27,42,.95), rgba(12,17,27,.95));
-      transition: transform .25s ease, border-color .25s ease;
+      position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+      padding: 32px; border-radius: var(--radius); background: linear-gradient(145deg, rgba(18,27,42,.95), rgba(12,17,27,.95));
+      transition: transform .3s ease, box-shadow .3s ease;
+      border: 1px solid var(--line);
     }
-    .project-card:hover { transform: translateY(-5px); border-color: rgba(145,177,255,.3); }
-    .project-card::after { content: ""; position: absolute; width: 230px; height: 230px; right: -120px; top: -130px; border-radius: 50%; background: rgba(105,145,240,.08); filter: blur(4px); pointer-events: none; }
+    .project-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1;
+      background: linear-gradient(135deg, rgba(121,170,255,0), rgba(121,170,255,.5), rgba(182,160,255,0));
+      background-size: 220% 220%; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease;
+      animation: borderSheen 5s linear infinite;
+    }
+    .project-card:hover::before { opacity: 1; }
+    @keyframes borderSheen { to { background-position: 220% 220%; } }
+    .project-card::after { content: ""; position: absolute; width: 230px; height: 230px; right: -120px; top: -130px; border-radius: 50%; background: rgba(105,145,240,.08); filter: blur(4px); pointer-events: none; transition: transform .4s ease; }
+    .project-card:hover { transform: translateY(-7px); box-shadow: 0 20px 45px rgba(0,0,0,.35); }
+    .project-card:hover::after { transform: scale(1.3); }
+    .project-badge { position: absolute; top: 18px; right: 20px; font-family:"Space Grotesk",sans-serif; font-size: .8rem; font-weight:700; color: rgba(255,255,255,.18); }
     .project-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .project-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px; font-size: 1.5rem; color: #a9c8ff; background: rgba(105,145,240,.12); border: 1px solid rgba(145,177,255,.13); }
+    .project-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px; font-size: 1.5rem; color: #a9c8ff;
+      background: rgba(105,145,240,.12); border: 1px solid rgba(145,177,255,.13); transition: transform .35s ease; }
+    .project-card:hover .project-icon { transform: rotate(-8deg) scale(1.08); }
     .project-card:nth-child(2) .project-icon { color: #c4b0ff; background: rgba(154,119,255,.12); border-color: rgba(194,173,255,.13); }
     .project-label { color: #91a0b7; font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
     .project-card h3 { font-size: 1.85rem; margin: 22px 0 8px; }
     .project-card > p { color: var(--muted); margin-bottom: 22px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
-    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: #aab6c9; font-size: .77rem; }
+    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: #aab6c9; font-size: .77rem; transition: border-color .2s, color .2s; }
+    .project-card:hover .tag { border-color: rgba(145,177,255,.3); color: #cdd9ec; }
     .project-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
-    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); text-decoration: none; font-weight: 700; font-size: .92rem; }
-    .text-link:hover { color: #c0d5ff; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); text-decoration: none; font-weight: 700; font-size: .92rem; transition: gap .2s, color .2s; }
+    .text-link:hover { color: #c0d5ff; gap: 11px; }
     .text-link.subtle { color: #a7b3c6; }
+
     .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-    .value-card { padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: rgba(14,20,32,.68); }
-    .value-card i { color: var(--blue); font-size: 1.25rem; margin-bottom: 17px; }
+    .value-card { padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: rgba(14,20,32,.68); transition: transform .25s ease, border-color .25s; }
+    .value-card:hover { transform: translateY(-5px); border-color: rgba(145,177,255,.28); }
+    .value-card i { color: var(--blue); font-size: 1.25rem; margin-bottom: 17px; display:inline-block; transition: transform .35s ease; }
+    .value-card:hover i { transform: rotate(14deg) scale(1.12); }
     .value-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
     .value-card p { color: var(--muted); font-size: .92rem; margin-bottom: 0; }
-    .about-box {
-      display: grid; grid-template-columns: 1.35fr .65fr; gap: 40px; align-items: center;
+
+    .about-box { display: grid; grid-template-columns: .65fr 1.35fr; gap: 40px; align-items: center;
       padding: clamp(26px, 5vw, 56px); border: 1px solid var(--line); border-radius: 26px;
-      background: linear-gradient(125deg, rgba(18,27,42,.95), rgba(13,17,28,.8));
-    }
+      background: linear-gradient(125deg, rgba(18,27,42,.95), rgba(13,17,28,.8)); }
+    .about-copy { order: 2; }
     .about-copy h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; margin: 14px 0 20px; }
     .about-copy p { color: var(--muted); }
     .skill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-    .skill-list span { padding: 7px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #c0cad9; font-size: .84rem; }
-    .profile-card { text-align: center; padding: 26px 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(5,9,16,.35); }
-    .profile-symbol { width: 105px; height: 105px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 30px; font-size: 2.8rem; color: #d5e2ff; background: linear-gradient(145deg, #2b477d, #29213e); border: 1px solid rgba(255,255,255,.12); }
+    .skill-list span { padding: 7px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #c0cad9; font-size: .84rem; transition: transform .2s, border-color .2s; }
+    .skill-list span:hover { transform: translateY(-3px); border-color: rgba(145,177,255,.3); }
+    .profile-card { order: 1; text-align: center; padding: 26px 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(5,9,16,.35); }
+    .profile-symbol { width: 105px; height: 105px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 30px; font-size: 2.8rem; color: #d5e2ff;
+      background: linear-gradient(145deg, #2b477d, #29213e); border: 1px solid rgba(255,255,255,.12); position: relative; }
+    .profile-symbol::after { content:""; position:absolute; inset:-8px; border-radius:36px; border:1px dashed rgba(145,177,255,.35); animation: ringSpin 14s linear infinite; }
+    @keyframes ringSpin { to { transform: rotate(360deg); } }
     .profile-card h3 { margin: 0 0 3px; font-size: 1.2rem; }
     .profile-card p { color: var(--muted); margin: 0; font-size: .9rem; }
+
     .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
-    details { border: 1px solid var(--line); border-radius: 15px; background: rgba(14,20,32,.7); padding: 18px 20px; }
+    details { border: 1px solid var(--line); border-radius: 15px; background: rgba(14,20,32,.7); padding: 18px 20px; transition: border-color .2s; }
+    details[open] { border-color: rgba(145,177,255,.3); }
     summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--blue); font-size: 1.4rem; font-weight: 400; }
-    details[open] summary::after { content: "−"; }
+    summary::after { content: "+"; color: var(--blue); font-size: 1.4rem; font-weight: 400; transition: transform .25s ease; }
+    details[open] summary::after { content: "−"; transform: rotate(180deg); }
     details p { color: var(--muted); margin: 14px 0 0; font-size: .94rem; }
-    .support-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 30px;
-      padding: 38px; border: 1px solid rgba(255,177,112,.16); border-radius: 23px;
-      background: linear-gradient(115deg, rgba(117,73,35,.18), rgba(18,20,29,.65));
-    }
+
+    .support-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 38px;
+      border: 1px solid rgba(255,177,112,.16); border-radius: 23px;
+      background: linear-gradient(115deg, rgba(117,73,35,.18), rgba(18,20,29,.65)); }
     .support-box h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 8px; }
     .support-box p { max-width: 620px; color: var(--muted); margin: 0; }
     .btn-support { flex: 0 0 auto; background: #f2a66b; color: #241306; }
-    .btn-support:hover { background: #ffc18c; }
+    .btn-support:hover { background: #ffc18c; box-shadow: 0 10px 26px rgba(242,166,107,.3); }
+    .btn-support i { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.2);} }
+
     .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 20px; }
-    .contact-info, .contact-main { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: rgba(14,20,32,.75); }
+    .contact-info, .contact-main { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: rgba(14,20,32,.75); transition: border-color .25s; }
+    .contact-info:hover, .contact-main:hover { border-color: rgba(145,177,255,.25); }
     .contact-info h3, .contact-main h3 { font-size: 1.4rem; margin-bottom: 12px; }
     .contact-info p { color: var(--muted); }
     .contact-email { display: inline-flex; gap: 10px; align-items: center; color: var(--blue); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
     .contact-email:hover { color: #c0d5ff; }
     .contact-main p { color: var(--muted); margin-bottom: 20px; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
     footer { border-top: 1px solid var(--line); padding: 30px 0; }
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .footer-brand { font-size: 1rem; }
@@ -185,17 +244,27 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a { color: #9ba8bd; text-decoration: none; font-size: .86rem; }
     .footer-links a:hover { color: var(--text); }
+
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    .project-grid .project-card:nth-child(1) { transition-delay: 0s; }
+    .project-grid .project-card:nth-child(2) { transition-delay: .12s; }
+    .values-grid .value-card:nth-child(1) { transition-delay: 0s; }
+    .values-grid .value-card:nth-child(2) { transition-delay: .1s; }
+    .values-grid .value-card:nth-child(3) { transition-delay: .2s; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
     @media (max-width: 800px) {
       .nav-links { gap: 18px; }
-      .panel-grid, .about-box, .contact-grid { grid-template-columns: 1fr; }
+      .panel-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-box { grid-template-columns: 1fr; }
+      .about-copy, .profile-card { order: initial; }
       .panel-side { grid-template-columns: 1fr 1fr; }
       .values-grid { grid-template-columns: 1fr 1fr; }
+      .stats-strip { grid-template-columns: 1fr 1fr 1fr; }
       .profile-card { max-width: 320px; margin-inline: auto; width: 100%; }
       .support-box { align-items: flex-start; flex-direction: column; }
       .footer-row { flex-direction: column; text-align: center; }
@@ -205,22 +274,21 @@
       .container { width: min(var(--max), calc(100% - 30px)); }
       .nav { min-height: 68px; }
       .menu-button { display: inline-grid; place-items: center; }
-      .nav-links {
-        display: none; position: absolute; top: 68px; left: 0; right: 0;
-        padding: 18px 20px 22px; background: rgba(8,11,18,.98); border-bottom: 1px solid var(--line);
-        flex-direction: column; align-items: stretch; gap: 4px;
-      }
+      .nav-right { gap: 8px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 20px 22px;
+        background: rgba(8,11,18,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 4px; }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 11px 8px; }
       .nav-links .nav-contact { text-align: center; margin-top: 6px; }
-      .hero { padding: 76px 0 42px; }
+      .hero { padding: 72px 0 36px; }
       .hero h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
       .hero-actions { flex-direction: column; align-items: stretch; max-width: 340px; margin-inline: auto; margin-top: 28px; }
       .hero-note { margin-top: 20px; font-size: .82rem; }
-      .hero-panel { margin-top: 42px; padding: 12px; border-radius: 20px; }
+      .stats-strip { grid-template-columns: 1fr; margin-top: 30px; }
+      .hero-panel { margin-top: 36px; padding: 12px; border-radius: 20px; }
       .panel-feature, .panel-mini { padding: 18px; }
       .panel-side { grid-template-columns: 1fr; }
-      section.section { padding: 64px 0; }
+      section.section { padding: 60px 0; }
       .section-heading { margin-bottom: 30px; }
       .project-grid, .values-grid { grid-template-columns: 1fr; }
       .project-card { padding: 24px; }
@@ -232,57 +300,70 @@
   </style>
 </head>
 <body>
+  <div id="scrollBar"></div>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="FTCloud Company home">
         <span class="brand-mark"><i class="fa-solid fa-cloud"></i></span>
         <span>FTCloud<span class="muted"> Company</span></span>
       </a>
-      <button class="menu-button" id="menuButton" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#values">Our approach</a>
-        <a href="#about">About</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-contact" href="#contact">Contact us <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <a href="#projects" id="navProjects">Projects</a>
+        <a href="#values" id="navApproach">Our approach</a>
+        <a href="#about" id="navAbout">About</a>
+        <a href="#faq" id="navFaq">FAQ</a>
+        <a class="nav-contact" href="#contact" id="navContact">Contact us <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
       </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="langPt" aria-pressed="true">PT</button>
+          <button type="button" id="langEn" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-button" id="menuButton" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="home">
     <section class="hero container">
-      <span class="eyebrow">Independent software · Portugal</span>
-      <h1>Software made with <span class="gradient">purpose.</span><br>Built for people.</h1>
-      <p class="hero-copy">FTCloud Company creates useful, community-driven software — from gaming experiences to tools that put more control in your hands.</p>
+      <span class="eyebrow" id="heroEyebrow">Independent software · Portugal</span>
+      <h1 id="heroTitle">Software made with <span class="gradient">purpose.</span><br>Built for people.</h1>
+      <p class="hero-copy" id="heroCopy">FTCloud Company creates useful, community-driven software — from gaming experiences to tools that put more control in your hands.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">Explore our projects <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-        <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> Join the community</a>
+        <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> <span id="heroDiscord">Join the community</span></a>
+        <a class="btn btn-primary" href="#projects"><span id="heroExplore">Explore our projects</span> <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
       </div>
-      <div class="hero-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Community-focused development and open-source projects</div>
+      <div class="hero-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span id="heroNote">Community-focused development and open-source projects</span></div>
+
+      <div class="stats-strip" aria-hidden="true">
+        <div class="stat-pill reveal"><strong>2+</strong><span id="statProjects">Active projects</span></div>
+        <div class="stat-pill reveal"><strong>100%</strong><span id="statOpen">Open source</span></div>
+        <div class="stat-pill reveal"><strong>PT</strong><span id="statBase">Made in Portugal</span></div>
+      </div>
 
       <div class="hero-panel reveal" aria-label="Featured FTCloud projects">
         <div class="panel-top">
           <div class="panel-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="panel-label">A little look at what we build</span>
+          <span class="panel-label" id="panelLabel">A little look at what we build</span>
         </div>
         <div class="panel-grid">
           <div class="panel-feature">
             <div class="panel-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
             <div>
-              <h3>Frost Client</h3>
-              <p>A Minecraft client and launcher made for players and the community.</p>
+              <h3 id="panelFeatureTitle">Frost Client</h3>
+              <p id="panelFeatureDesc">A Minecraft client and launcher made for players and the community.</p>
             </div>
           </div>
           <div class="panel-side">
             <div class="panel-mini">
               <div class="panel-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-              <div><h4>Private Browser</h4><p>Privacy-focused browsing</p></div>
+              <div><h4 id="panelMini1Title">Private Browser</h4><p id="panelMini1Desc">Privacy-focused browsing</p></div>
             </div>
             <div class="panel-mini">
               <div class="panel-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div>
-              <div><h4>Open development</h4><p>Explore and contribute</p></div>
+              <div><h4 id="panelMini2Title">Open development</h4><p id="panelMini2Desc">Explore and contribute</p></div>
             </div>
           </div>
         </div>
@@ -291,36 +372,38 @@
 
     <section class="section container" id="projects">
       <div class="section-heading reveal">
-        <span class="eyebrow">Our work</span>
-        <h2>Projects built to <span class="gradient">make a difference.</span></h2>
-        <p>Discover the software we're working on. Visit a project to learn more, use it, or explore its source.</p>
+        <span class="eyebrow" id="projEyebrow">Our work</span>
+        <h2 id="projTitle">Projects built to <span class="gradient">make a difference.</span></h2>
+        <p id="projCopy">Discover the software we're working on. Visit a project to learn more, use it, or explore its source.</p>
       </div>
       <div class="project-grid">
         <article class="project-card reveal">
+          <span class="project-badge">01</span>
           <div class="project-head">
             <div class="project-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></div>
-            <span class="project-label">Gaming · Community</span>
+            <span class="project-label" id="frostLabel">Gaming · Community</span>
           </div>
-          <h3>Frost Client</h3>
-          <p>A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.</p>
-          <div class="tags"><span class="tag">Minecraft</span><span class="tag">Launcher</span><span class="tag">Community</span></div>
+          <h3 id="frostTitle">Frost Client</h3>
+          <p id="frostDesc">A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.</p>
+          <div class="tags"><span class="tag" id="frostTag1">Minecraft</span><span class="tag" id="frostTag2">Launcher</span><span class="tag" id="frostTag3">Community</span></div>
           <div class="project-links">
-            <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">Visit Frost Client <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            <a class="text-link subtle" href="https://github.com/joafine-sudo/frostapp" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            <a class="text-link subtle" href="https://www.youtube.com/@frostclient-q4i" target="_blank" rel="noopener noreferrer">YouTube <i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer"><span id="frostVisit">Visit Frost Client</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="text-link subtle" href="https://github.com/joafine-sudo/frostapp" target="_blank" rel="noopener noreferrer"><span id="frostSource">Source code</span> <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a class="text-link subtle" href="https://www.youtube.com/@frostclient-q4i" target="_blank" rel="noopener noreferrer"><span id="frostYoutube">YouTube</span> <i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
           </div>
         </article>
         <article class="project-card reveal">
+          <span class="project-badge">02</span>
           <div class="project-head">
             <div class="project-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-            <span class="project-label">Privacy · Web</span>
+            <span class="project-label" id="browserLabel">Privacy · Web</span>
           </div>
-          <h3>Private Browser</h3>
-          <p>A privacy-minded browser project with built-in ad blocking. The project aims to make everyday browsing cleaner and give users more control over their web experience.</p>
-          <div class="tags"><span class="tag">Privacy</span><span class="tag">Ad blocking</span><span class="tag">Browser</span></div>
+          <h3 id="browserTitle">Private Browser</h3>
+          <p id="browserDesc">A privacy-minded browser project with built-in ad blocking. The project aims to make everyday browsing cleaner and give users more control over their web experience.</p>
+          <div class="tags"><span class="tag" id="browserTag1">Privacy</span><span class="tag" id="browserTag2">Ad blocking</span><span class="tag" id="browserTag3">Browser</span></div>
           <div class="project-links">
-            <a class="text-link" href="https://github.com/joafine-sudo/Browser/releases/tag/browser" target="_blank" rel="noopener noreferrer">View release <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            <a class="text-link subtle" href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer">More on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a class="text-link" href="https://github.com/joafine-sudo/Browser/releases/tag/browser" target="_blank" rel="noopener noreferrer"><span id="browserRelease">View release</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="text-link subtle" href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer"><span id="browserMore">More on GitHub</span> <i class="fa-brands fa-github" aria-hidden="true"></i></a>
           </div>
         </article>
       </div>
@@ -328,80 +411,80 @@
 
     <section class="section container" id="values">
       <div class="section-heading reveal">
-        <span class="eyebrow">What matters to us</span>
-        <h2>Our approach to <span class="gradient">better software.</span></h2>
-        <p>We want technology to be useful, understandable, and shaped by the people who use it.</p>
+        <span class="eyebrow" id="valuesEyebrow">What matters to us</span>
+        <h2 id="valuesTitle">Our approach to <span class="gradient">better software.</span></h2>
+        <p id="valuesCopy">We want technology to be useful, understandable, and shaped by the people who use it.</p>
       </div>
       <div class="values-grid">
-        <article class="value-card reveal"><i class="fa-solid fa-code" aria-hidden="true"></i><h3>Open development</h3><p>We share project code where available and welcome feedback, ideas, and contributions.</p></article>
-        <article class="value-card reveal"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><h3>Privacy-minded</h3><p>We value tools that respect users and help them stay in control of their experience.</p></article>
-        <article class="value-card reveal"><i class="fa-solid fa-people-group" aria-hidden="true"></i><h3>Community first</h3><p>We listen to the community and use feedback to guide improvements and priorities.</p></article>
+        <article class="value-card reveal"><i class="fa-solid fa-code" aria-hidden="true"></i><h3 id="value1Title">Open development</h3><p id="value1Desc">We share project code where available and welcome feedback, ideas, and contributions.</p></article>
+        <article class="value-card reveal"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><h3 id="value2Title">Privacy-minded</h3><p id="value2Desc">We value tools that respect users and help them stay in control of their experience.</p></article>
+        <article class="value-card reveal"><i class="fa-solid fa-people-group" aria-hidden="true"></i><h3 id="value3Title">Community first</h3><p id="value3Desc">We listen to the community and use feedback to guide improvements and priorities.</p></article>
       </div>
     </section>
 
     <section class="section container" id="about">
       <div class="about-box reveal">
+        <aside class="profile-card">
+          <div class="profile-symbol"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></div>
+          <h3>Joaquim Ribeiro</h3>
+          <p id="profileRole">Founder &amp; Developer</p>
+        </aside>
         <div class="about-copy">
-          <span class="eyebrow">About FTCloud</span>
-          <h2>Independent ideas.<br><span class="gradient">Practical software.</span></h2>
-          <p>FTCloud Company is an independent software initiative based in Portugal, founded by Joaquim Ribeiro. We work on projects across gaming, privacy, and community tools.</p>
-          <p>Our goal is to create software that people can enjoy, understand, and help improve. We believe good projects grow through thoughtful development and meaningful community feedback.</p>
+          <span class="eyebrow" id="aboutEyebrow">About FTCloud</span>
+          <h2 id="aboutTitle">Independent ideas.<br><span class="gradient">Practical software.</span></h2>
+          <p id="aboutP1">FTCloud Company is an independent software initiative based in Portugal, founded by Joaquim Ribeiro. We work on projects across gaming, privacy, and community tools.</p>
+          <p id="aboutP2">Our goal is to create software that people can enjoy, understand, and help improve. We believe good projects grow through thoughtful development and meaningful community feedback.</p>
           <div class="skill-list" aria-label="Technologies">
             <span>C#</span><span>Python</span><span>HTML / PHP</span><span>Rust</span><span>JavaScript</span><span>TypeScript</span>
           </div>
         </div>
-        <aside class="profile-card">
-          <div class="profile-symbol"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></div>
-          <h3>Joaquim Ribeiro</h3>
-          <p>Founder &amp; Developer</p>
-        </aside>
       </div>
     </section>
 
     <section class="section container" id="faq">
       <div class="section-heading reveal">
-        <span class="eyebrow">Quick answers</span>
-        <h2>Frequently asked <span class="gradient">questions.</span></h2>
-        <p>A few helpful details about FTCloud and our projects.</p>
+        <span class="eyebrow" id="faqEyebrow">Quick answers</span>
+        <h2 id="faqTitle">Frequently asked <span class="gradient">questions.</span></h2>
+        <p id="faqCopy">A few helpful details about FTCloud and our projects.</p>
       </div>
       <div class="faq-list">
-        <details class="reveal"><summary>Are FTCloud projects open source?</summary><p>FTCloud develops open-source projects. Check each project's repository or release page for its source code, license, and project-specific details.</p></details>
-        <details class="reveal"><summary>Where can I get Frost Client?</summary><p>Visit the official Frost Client website at <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a> for project information and access.</p></details>
-        <details class="reveal"><summary>How can I report a problem or suggest an idea?</summary><p>You can contact the team using the official email below or join the Discord community to discuss the projects.</p></details>
-        <details class="reveal"><summary>How can I support FTCloud?</summary><p>You can use our projects, share feedback, contribute through the project repositories, or support development through the PayPal link on this page.</p></details>
+        <details class="reveal"><summary id="faq1Q">Are FTCloud projects open source?</summary><p id="faq1A">FTCloud develops open-source projects. Check each project's repository or release page for its source code, license, and project-specific details.</p></details>
+        <details class="reveal"><summary id="faq2Q">Where can I get Frost Client?</summary><p id="faq2A">Visit the official Frost Client website at <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a> for project information and access.</p></details>
+        <details class="reveal"><summary id="faq3Q">How can I report a problem or suggest an idea?</summary><p id="faq3A">You can contact the team using the official email below or join the Discord community to discuss the projects.</p></details>
+        <details class="reveal"><summary id="faq4Q">How can I support FTCloud?</summary><p id="faq4A">You can use our projects, share feedback, contribute through the project repositories, or support development through the PayPal link on this page.</p></details>
       </div>
     </section>
 
     <section class="section container" id="support">
       <div class="support-box reveal">
         <div>
-          <span class="eyebrow">Help us keep building</span>
-          <h2>Support independent development.</h2>
-          <p>Support helps with project maintenance, infrastructure, and future improvements. Thank you for being part of the community.</p>
+          <span class="eyebrow" id="supportEyebrow">Help us keep building</span>
+          <h2 id="supportTitle">Support independent development.</h2>
+          <p id="supportCopy">Support helps with project maintenance, infrastructure, and future improvements. Thank you for being part of the community.</p>
         </div>
-        <a class="btn btn-support" href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-paypal" aria-hidden="true"></i> Support on PayPal</a>
+        <a class="btn btn-support" href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-paypal" aria-hidden="true"></i> <span id="supportBtn">Support on PayPal</span></a>
       </div>
     </section>
 
     <section class="section container" id="contact">
       <div class="section-heading reveal">
-        <span class="eyebrow">Get in touch</span>
-        <h2>Let's <span class="gradient">talk.</span></h2>
-        <p>Questions, feedback, collaboration ideas, or project support — we'd be glad to hear from you.</p>
+        <span class="eyebrow" id="contactEyebrow">Get in touch</span>
+        <h2 id="contactTitle">Let's <span class="gradient">talk.</span></h2>
+        <p id="contactCopy">Questions, feedback, collaboration ideas, or project support — we'd be glad to hear from you.</p>
       </div>
       <div class="contact-grid">
         <div class="contact-info reveal">
-          <h3>Official contact</h3>
-          <p>For business inquiries and general contact, use our official email address:</p>
+          <h3 id="contactInfoTitle">Official contact</h3>
+          <p id="contactInfoCopy">For business inquiries and general contact, use our official email address:</p>
           <a class="contact-email" href="mailto:joafine@frostclient.org"><i class="fa-solid fa-envelope" aria-hidden="true"></i> joafine@frostclient.org</a>
         </div>
         <div class="contact-main reveal">
-          <h3>Join the community</h3>
-          <p>Connect with other users, follow project updates, and share your feedback with the community.</p>
+          <h3 id="contactMainTitle">Join the community</h3>
+          <p id="contactMainCopy">Connect with other users, follow project updates, and share your feedback with the community.</p>
           <div class="contact-actions">
-            <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> Join Discord</a>
-            <a class="btn btn-secondary" href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub profile</a>
-            <a class="btn btn-primary" href="mailto:joafine@frostclient.org"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send an email</a>
+            <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> <span id="joinDiscordBtn">Join Discord</span></a>
+            <a class="btn btn-secondary" href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span id="githubProfileBtn">GitHub profile</span></a>
+            <a class="btn btn-primary" href="mailto:joafine@frostclient.org"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span id="sendEmailBtn">Send an email</span></a>
           </div>
         </div>
       </div>
@@ -411,49 +494,205 @@
   <footer>
     <div class="container footer-row">
       <a class="brand footer-brand" href="#home"><span class="brand-mark"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span> FTCloud Company</a>
-      <p class="footer-copy">© <span id="year">2026</span> FTCloud Company · Made in Portugal</p>
+      <p class="footer-copy">© <span id="year">2026</span> FTCloud Company · <span id="footerMade">Made in Portugal</span></p>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#projects" id="footerProjects">Projects</a><a href="#contact" id="footerContact">Contact</a><a href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </footer>
 
   <script>
+    // ---- translations ----
+    const dict = {
+      en: {
+        navProjects:"Projects", navApproach:"Our approach", navAbout:"About", navFaq:"FAQ",
+        navContact:'Contact us <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>',
+        heroEyebrow:"Independent software · Portugal",
+        heroTitle:'Software made with <span class="gradient">purpose.</span><br>Built for people.',
+        heroCopy:"FTCloud Company creates useful, community-driven software — from gaming experiences to tools that put more control in your hands.",
+        heroDiscord:"Join the community", heroExplore:"Explore our projects",
+        heroNote:"Community-focused development and open-source projects",
+        statProjects:"Active projects", statOpen:"Open source", statBase:"Made in Portugal",
+        panelLabel:"A little look at what we build",
+        panelFeatureTitle:"Frost Client", panelFeatureDesc:"A Minecraft client and launcher made for players and the community.",
+        panelMini1Title:"Private Browser", panelMini1Desc:"Privacy-focused browsing",
+        panelMini2Title:"Open development", panelMini2Desc:"Explore and contribute",
+        projEyebrow:"Our work",
+        projTitle:'Projects built to <span class="gradient">make a difference.</span>',
+        projCopy:"Discover the software we're working on. Visit a project to learn more, use it, or explore its source.",
+        frostLabel:"Gaming · Community", frostTitle:"Frost Client",
+        frostDesc:"A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.",
+        frostTag1:"Minecraft", frostTag2:"Launcher", frostTag3:"Community",
+        frostVisit:"Visit Frost Client", frostSource:"Source code", frostYoutube:"YouTube",
+        browserLabel:"Privacy · Web", browserTitle:"Private Browser",
+        browserDesc:"A privacy-minded browser project with built-in ad blocking. The project aims to make everyday browsing cleaner and give users more control over their web experience.",
+        browserTag1:"Privacy", browserTag2:"Ad blocking", browserTag3:"Browser",
+        browserRelease:"View release", browserMore:"More on GitHub",
+        valuesEyebrow:"What matters to us",
+        valuesTitle:'Our approach to <span class="gradient">better software.</span>',
+        valuesCopy:"We want technology to be useful, understandable, and shaped by the people who use it.",
+        value1Title:"Open development", value1Desc:"We share project code where available and welcome feedback, ideas, and contributions.",
+        value2Title:"Privacy-minded", value2Desc:"We value tools that respect users and help them stay in control of their experience.",
+        value3Title:"Community first", value3Desc:"We listen to the community and use feedback to guide improvements and priorities.",
+        aboutEyebrow:"About FTCloud",
+        aboutTitle:'Independent ideas.<br><span class="gradient">Practical software.</span>',
+        aboutP1:"FTCloud Company is an independent software initiative based in Portugal, founded by Joaquim Ribeiro. We work on projects across gaming, privacy, and community tools.",
+        aboutP2:"Our goal is to create software that people can enjoy, understand, and help improve. We believe good projects grow through thoughtful development and meaningful community feedback.",
+        profileRole:"Founder & Developer",
+        faqEyebrow:"Quick answers",
+        faqTitle:'Frequently asked <span class="gradient">questions.</span>',
+        faqCopy:"A few helpful details about FTCloud and our projects.",
+        faq1Q:"Are FTCloud projects open source?",
+        faq1A:"FTCloud develops open-source projects. Check each project's repository or release page for its source code, license, and project-specific details.",
+        faq2Q:"Where can I get Frost Client?",
+        faq2A:'Visit the official Frost Client website at <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a> for project information and access.',
+        faq3Q:"How can I report a problem or suggest an idea?",
+        faq3A:"You can contact the team using the official email below or join the Discord community to discuss the projects.",
+        faq4Q:"How can I support FTCloud?",
+        faq4A:"You can use our projects, share feedback, contribute through the project repositories, or support development through the PayPal link on this page.",
+        supportEyebrow:"Help us keep building", supportTitle:"Support independent development.",
+        supportCopy:"Support helps with project maintenance, infrastructure, and future improvements. Thank you for being part of the community.",
+        supportBtn:"Support on PayPal",
+        contactEyebrow:"Get in touch",
+        contactTitle:'Let\'s <span class="gradient">talk.</span>',
+        contactCopy:"Questions, feedback, collaboration ideas, or project support — we'd be glad to hear from you.",
+        contactInfoTitle:"Official contact", contactInfoCopy:"For business inquiries and general contact, use our official email address:",
+        contactMainTitle:"Join the community", contactMainCopy:"Connect with other users, follow project updates, and share your feedback with the community.",
+        joinDiscordBtn:"Join Discord", githubProfileBtn:"GitHub profile", sendEmailBtn:"Send an email",
+        footerMade:"Made in Portugal", footerProjects:"Projects", footerContact:"Contact",
+        metaTitle:"FTCloud Company — Open-source software, built with purpose",
+        metaDesc:"FTCloud Company builds community-driven software, including Frost Client and Private Browser."
+      },
+      pt: {
+        navProjects:"Projetos", navApproach:"A nossa abordagem", navAbout:"Sobre", navFaq:"Perguntas frequentes",
+        navContact:'Contacte-nos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>',
+        heroEyebrow:"Software independente · Portugal",
+        heroTitle:'Software feito com <span class="gradient">propósito.</span><br>Construído para as pessoas.',
+        heroCopy:"A FTCloud Company cria software útil, orientado pela comunidade — desde experiências de jogo a ferramentas que devolvem mais controlo às pessoas.",
+        heroDiscord:"Junta-te à comunidade", heroExplore:"Explorar os nossos projetos",
+        heroNote:"Desenvolvimento orientado pela comunidade e projetos open-source",
+        statProjects:"Projetos ativos", statOpen:"Open source", statBase:"Feito em Portugal",
+        panelLabel:"Um pequeno vislumbre do que construímos",
+        panelFeatureTitle:"Frost Client", panelFeatureDesc:"Um cliente e launcher de Minecraft feito para jogadores e para a comunidade.",
+        panelMini1Title:"Private Browser", panelMini1Desc:"Navegação focada na privacidade",
+        panelMini2Title:"Desenvolvimento aberto", panelMini2Desc:"Explora e contribui",
+        projEyebrow:"O nosso trabalho",
+        projTitle:'Projetos criados para <span class="gradient">fazer a diferença.</span>',
+        projCopy:"Descobre o software em que estamos a trabalhar. Visita um projeto para saberes mais, usá-lo ou explorar o seu código-fonte.",
+        frostLabel:"Jogos · Comunidade", frostTitle:"Frost Client",
+        frostDesc:"Um cliente e launcher de Minecraft focado em oferecer uma experiência fluida e em unir jogadores. O Frost Client é um dos principais projetos de comunidade da FTCloud.",
+        frostTag1:"Minecraft", frostTag2:"Launcher", frostTag3:"Comunidade",
+        frostVisit:"Visitar o Frost Client", frostSource:"Código-fonte", frostYoutube:"YouTube",
+        browserLabel:"Privacidade · Web", browserTitle:"Private Browser",
+        browserDesc:"Um projeto de navegador focado na privacidade, com bloqueio de anúncios integrado. O objetivo é tornar a navegação do dia a dia mais limpa e dar mais controlo aos utilizadores sobre a sua experiência na web.",
+        browserTag1:"Privacidade", browserTag2:"Bloqueio de anúncios", browserTag3:"Navegador",
+        browserRelease:"Ver lançamento", browserMore:"Mais no GitHub",
+        valuesEyebrow:"O que nos importa",
+        valuesTitle:'A nossa abordagem a <span class="gradient">melhor software.</span>',
+        valuesCopy:"Queremos que a tecnologia seja útil, compreensível e moldada pelas pessoas que a usam.",
+        value1Title:"Desenvolvimento aberto", value1Desc:"Partilhamos o código dos projetos sempre que possível e damos as boas-vindas a feedback, ideias e contribuições.",
+        value2Title:"Focados na privacidade", value2Desc:"Valorizamos ferramentas que respeitam os utilizadores e os ajudam a manter o controlo sobre a sua experiência.",
+        value3Title:"Comunidade em primeiro lugar", value3Desc:"Ouvimos a comunidade e usamos o feedback para orientar melhorias e prioridades.",
+        aboutEyebrow:"Sobre a FTCloud",
+        aboutTitle:'Ideias independentes.<br><span class="gradient">Software prático.</span>',
+        aboutP1:"A FTCloud Company é uma iniciativa de software independente sediada em Portugal, fundada por Joaquim Ribeiro. Trabalhamos em projetos de jogos, privacidade e ferramentas comunitárias.",
+        aboutP2:"O nosso objetivo é criar software que as pessoas possam usar, compreender e ajudar a melhorar. Acreditamos que bons projetos crescem através de um desenvolvimento cuidado e de feedback significativo da comunidade.",
+        profileRole:"Fundador e Programador",
+        faqEyebrow:"Respostas rápidas",
+        faqTitle:'Perguntas <span class="gradient">frequentes.</span>',
+        faqCopy:"Alguns detalhes úteis sobre a FTCloud e os nossos projetos.",
+        faq1Q:"Os projetos da FTCloud são open source?",
+        faq1A:"A FTCloud desenvolve projetos open-source. Consulta o repositório ou a página de lançamento de cada projeto para veres o código-fonte, a licença e outros detalhes específicos.",
+        faq2Q:"Onde posso obter o Frost Client?",
+        faq2A:'Visita o site oficial do Frost Client em <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a> para obteres informação e acesso ao projeto.',
+        faq3Q:"Como posso reportar um problema ou sugerir uma ideia?",
+        faq3A:"Podes contactar a equipa através do email oficial abaixo ou juntar-te à comunidade no Discord para discutir os projetos.",
+        faq4Q:"Como posso apoiar a FTCloud?",
+        faq4A:"Podes usar os nossos projetos, partilhar feedback, contribuir através dos repositórios ou apoiar o desenvolvimento através do link de PayPal nesta página.",
+        supportEyebrow:"Ajuda-nos a continuar", supportTitle:"Apoia o desenvolvimento independente.",
+        supportCopy:"O apoio ajuda na manutenção dos projetos, na infraestrutura e em melhorias futuras. Obrigado por fazeres parte da comunidade.",
+        supportBtn:"Apoiar via PayPal",
+        contactEyebrow:"Fala connosco",
+        contactTitle:'Vamos <span class="gradient">conversar.</span>',
+        contactCopy:"Perguntas, feedback, ideias de colaboração ou apoio a projetos — teremos todo o gosto em ouvir-te.",
+        contactInfoTitle:"Contacto oficial", contactInfoCopy:"Para questões comerciais e contacto geral, usa o nosso endereço de email oficial:",
+        contactMainTitle:"Junta-te à comunidade", contactMainCopy:"Liga-te a outros utilizadores, acompanha atualizações dos projetos e partilha o teu feedback com a comunidade.",
+        joinDiscordBtn:"Entrar no Discord", githubProfileBtn:"Perfil no GitHub", sendEmailBtn:"Enviar um email",
+        footerMade:"Feito em Portugal", footerProjects:"Projetos", footerContact:"Contacto",
+        metaTitle:"FTCloud Company — Software open-source, feito com propósito",
+        metaDesc:"A FTCloud Company cria software orientado pela comunidade, incluindo o Frost Client e o Private Browser."
+      }
+    };
+
+    function setLang(lang) {
+      const d = dict[lang];
+      Object.keys(d).forEach(id => {
+        if (id === "metaTitle") { document.getElementById("metaTitle").textContent = d[id]; return; }
+        if (id === "metaDesc") { document.getElementById("metaDesc").setAttribute("content", d[id]); return; }
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = d[id];
+      });
+      document.documentElement.lang = lang === "pt" ? "pt-PT" : "en-GB";
+      document.getElementById("langPt").classList.toggle("active", lang === "pt");
+      document.getElementById("langEn").classList.toggle("active", lang === "en");
+      document.getElementById("langPt").setAttribute("aria-pressed", String(lang === "pt"));
+      document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+      try { localStorage.setItem("ftcloud-lang", lang); } catch (e) {}
+    }
+    let savedLang = "pt";
+    try { savedLang = localStorage.getItem("ftcloud-lang") || "pt"; } catch (e) {}
+    setLang(savedLang);
+    document.getElementById("langPt").addEventListener("click", () => setLang("pt"));
+    document.getElementById("langEn").addEventListener("click", () => setLang("en"));
+
+    // ---- mobile menu ----
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
-
     function closeMenu() {
       navLinks.classList.remove("open");
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Open navigation menu");
       menuButton.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     }
-
     menuButton.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      menuButton.innerHTML = isOpen
-        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
-        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      menuButton.innerHTML = isOpen ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     });
-
     navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // ---- reveal on scroll ----
     const revealElements = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
       revealElements.forEach(element => observer.observe(element));
     } else {
       revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // ---- scroll progress bar ----
+    const scrollBar = document.getElementById("scrollBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      scrollBar.style.width = pct + "%";
+    });
+
+    // ---- subtle tilt on project cards ----
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".project-card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `translateY(-7px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*4).toFixed(2)}deg)`;
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+      });
     }
   </script>
 </body>
