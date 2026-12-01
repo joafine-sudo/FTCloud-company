@@ -55,12 +55,16 @@ h1,h2,h3,p{margin-top:0;}
 .side-nav a:hover,.side-nav a[aria-current="page"]{color:var(--text);background:rgba(143,214,255,.08);}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:14px;}
 .lang-switch{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;}
-.lang-switch button{flex:1;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.76rem;padding:8px 0;cursor:pointer;transition:background .18s,color .18s;}
+.lang-switch button{flex:1;border:none;background:transparent;color:var(--muted);font-size:1.15rem;line-height:1;padding:8px 0;cursor:pointer;transition:background .18s,color .18s;filter:grayscale(.4) opacity(.65);}
+.lang-switch button.active{filter:none;}
 .lang-switch button.active{background:rgba(143,214,255,.16);color:var(--text);}
 
 .topbar{display:none;position:sticky;top:0;z-index:60;align-items:center;justify-content:space-between;
   padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(7,11,18,.92);backdrop-filter:blur(14px);}
 .menu-button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;width:40px;height:40px;cursor:pointer;}
+.mobile-nav{display:none;position:fixed;inset:60px 0 0 0;background:rgba(7,11,18,.98);z-index:55;padding:20px;flex-direction:column;gap:4px;overflow:auto;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{padding:13px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600;}
 
 .main{margin-left:var(--sidebar-w);}
 .wrap{width:min(960px, calc(100% - 64px));margin-inline:auto;}
@@ -91,10 +95,14 @@ section{padding:78px 0;}
 .stat-row span{color:var(--muted);font-size:.8rem;}
 
 /* ---------- Projects ---------- */
-.project-row{display:grid;grid-template-columns:auto 1fr;gap:26px;padding:30px 0;border-top:1px solid var(--line);}
-.project-row:last-child{border-bottom:1px solid var(--line);}
-.project-icon{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;color:var(--ice);background:rgba(143,214,255,.1);border:1px solid rgba(143,214,255,.15);}
-.project-row:nth-child(even) .project-icon{color:var(--violet);background:rgba(178,164,255,.1);border-color:rgba(178,164,255,.15);}
+.project-window{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:20px;}
+.window-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);}
+.window-bar .dot{width:9px;height:9px;border-radius:50%;}
+.dot.red{background:#ff6159;}.dot.yellow{background:#ffbd2e;}.dot.green{background:#28c940;}
+.window-path{margin-left:8px;font-family:"Space Grotesk",monospace;font-size:.78rem;color:var(--muted);}
+.project-row{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:26px;}
+.project-icon{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;color:var(--ice);background:rgba(143,214,255,.1);border:1px solid rgba(143,214,255,.15);}
+.project-window:nth-child(even) .project-icon{color:var(--violet);background:rgba(178,164,255,.1);border-color:rgba(178,164,255,.15);}
 .project-label{color:var(--muted);font-size:.78rem;font-weight:600;}
 .project-row h3{font-size:1.5rem;margin:6px 0 8px;}
 .project-row>div>p{color:var(--muted);max-width:560px;margin-bottom:16px;}
@@ -106,15 +114,14 @@ section{padding:78px 0;}
 .text-link.subtle{color:#a7b3c6;}
 
 /* ---------- Values ---------- */
-.values-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;}
-.value-main{padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(143,214,255,.05);}
-.value-main i{font-size:1.4rem;color:var(--ice);margin-bottom:16px;display:block;}
-.value-main h3{font-size:1.3rem;margin-bottom:8px;}
-.value-stack{display:flex;flex-direction:column;gap:16px;}
-.value-sub{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:flex;gap:14px;align-items:flex-start;}
-.value-sub i{font-size:1.1rem;color:var(--violet);margin-top:2px;}
-.value-sub h3{font-size:1.02rem;margin-bottom:5px;}
-.value-sub p,.value-main p{color:var(--muted);font-size:.92rem;margin:0;}
+.values-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;}
+.values-timeline::before{content:"";position:absolute;top:33px;left:70px;right:70px;height:1px;background:var(--line);}
+.value-step{position:relative;}
+.step-num{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--ice);margin-bottom:18px;position:relative;z-index:1;}
+.value-step:nth-child(2) .step-num{color:var(--violet);}
+.value-step:nth-child(3) .step-num{color:var(--amber);}
+.value-step h3{font-size:1.12rem;margin-bottom:7px;}
+.value-step p{color:var(--muted);font-size:.9rem;margin:0;}
 
 /* ---------- About ---------- */
 .about-wrap{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:start;}
@@ -122,14 +129,16 @@ section{padding:78px 0;}
 .about-copy p{color:var(--muted);margin-bottom:14px;}
 .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
 .skill-list span{padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#c0cad9;font-size:.82rem;}
-.profile-card{text-align:center;padding:26px 16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);}
+.profile-card{position:relative;overflow:hidden;text-align:center;padding:30px 16px 26px;border:1px solid var(--line);border-radius:18px;background:var(--surface);}
+.profile-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--ice),var(--violet));}
 .profile-symbol{width:84px;height:84px;margin:0 auto 14px;display:grid;place-items:center;border-radius:22px;font-size:2.1rem;color:var(--frost);background:linear-gradient(150deg,#1d3a5a,#241e3a);border:1px solid rgba(255,255,255,.1);}
 .profile-card h3{margin:0 0 2px;font-size:1.05rem;}
 .profile-card p{color:var(--muted);margin:0;font-size:.85rem;}
 
 /* ---------- FAQ ---------- */
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
-details{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:16px 18px;}
+.faq-grid{display:flex;flex-direction:column;gap:10px;counter-reset:faq;}
+details{position:relative;counter-increment:faq;border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:16px 18px 16px 54px;}
+details::before{content:"0" counter(faq);position:absolute;left:18px;top:17px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.82rem;color:var(--ice);}
 details[open]{border-color:rgba(143,214,255,.3);}
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.95rem;}
 summary::-webkit-details-marker{display:none;}
@@ -138,11 +147,12 @@ details[open] summary::after{content:"−";}
 details p{color:var(--muted);margin:12px 0 0;font-size:.9rem;}
 
 /* ---------- Support + Contact ---------- */
-.support-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 30px;border:1px solid rgba(242,163,95,.2);border-radius:var(--radius);background:rgba(242,163,95,.07);margin-bottom:16px;}
+.support-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 30px;border:1px dashed rgba(242,163,95,.4);border-radius:var(--radius);background:linear-gradient(120deg,rgba(242,163,95,.12),rgba(242,163,95,.03));margin-bottom:16px;}
 .support-strip h2{font-size:1.3rem;margin-bottom:4px;}
 .support-strip p{color:var(--muted);margin:0;max-width:440px;font-size:.92rem;}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.contact-box{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+.contact-box{padding:26px;border:1px solid var(--line);border-left:3px solid var(--ice);border-radius:var(--radius);background:var(--surface);}
+.contact-box:nth-child(2){border-left-color:var(--violet);}
 .contact-box h3{font-size:1.15rem;margin-bottom:10px;}
 .contact-box p{color:var(--muted);margin-bottom:16px;font-size:.92rem;}
 .contact-email{display:inline-flex;gap:9px;align-items:center;color:var(--ice);font-weight:700;text-decoration:none;overflow-wrap:anywhere;}
@@ -161,10 +171,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
   .sidebar{display:none;}
   .topbar{display:flex;}
   .main,footer{margin-left:0;}
-  .mobile-nav{display:none;position:fixed;inset:60px 0 0 0;background:rgba(7,11,18,.98);z-index:55;padding:20px;flex-direction:column;gap:4px;overflow:auto;}
-  .mobile-nav.open{display:flex;}
-  .mobile-nav a{padding:13px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600;}
-  .hero-grid,.about-wrap,.values-wrap,.faq-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero-grid,.about-wrap,.values-timeline,.contact-grid{grid-template-columns:1fr;}
+  .values-timeline::before{display:none;}
   .profile-card{max-width:280px;}
 }
 @media (max-width:620px){
@@ -183,8 +191,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
   <a class="brand" href="#home"><span class="brand-mark"><i class="fa-solid fa-cloud"></i></span>FTCloud</a>
   <div style="display:flex;gap:10px;align-items:center;">
     <div class="lang-switch" style="width:84px;" role="group" aria-label="Language switch">
-      <button type="button" id="langPtM" aria-pressed="false">PT</button>
-      <button type="button" id="langEnM" aria-pressed="true">EN</button>
+      <button type="button" id="langPtM" aria-pressed="false" aria-label="Português" title="Português">🇵🇹</button>
+      <button type="button" id="langEnM" aria-pressed="true" aria-label="English" title="English">🇬🇧</button>
     </div>
     <button class="menu-button" id="menuButton" aria-label="Open navigation menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   </div>
@@ -208,8 +216,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
   </nav>
   <div class="side-foot">
     <div class="lang-switch" role="group" aria-label="Language switch">
-      <button type="button" id="langPt" aria-pressed="false">PT</button>
-      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langPt" aria-pressed="false" aria-label="Português" title="Português">🇵🇹</button>
+      <button type="button" id="langEn" aria-pressed="true" aria-label="English" title="English">🇬🇧</button>
     </div>
     <a class="btn btn-outline" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;"><i class="fa-brands fa-discord"></i><span id="sideDiscord">Join Discord</span></a>
   </div>
@@ -255,7 +263,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
       <h2 id="projTitle">Projects built to <span class="gradient">make a difference.</span></h2>
       <p id="projCopy">Discover the software we're working on. Visit a project to learn more, use it, or explore its source.</p>
     </div>
-    <article class="project-row">
+    <article class="project-window">
+      <div class="window-bar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">frost-client</span></div>
+      <div class="project-row">
       <div class="project-icon"><i class="fa-solid fa-cube"></i></div>
       <div>
         <span class="project-label" id="frostLabel">Gaming · Community</span>
@@ -268,8 +278,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
           <a class="text-link subtle" href="https://www.youtube.com/@frostclient-q4i" target="_blank" rel="noopener noreferrer"><span id="frostYoutube">YouTube</span><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
+      </div>
     </article>
-    <article class="project-row">
+    <article class="project-window">
+      <div class="window-bar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">private-browser</span></div>
+      <div class="project-row">
       <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
       <div>
         <span class="project-label" id="browserLabel">Privacy · Web</span>
@@ -281,6 +294,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
           <a class="text-link subtle" href="https://github.com/joafine-sudo" target="_blank" rel="noopener noreferrer"><span id="browserMore">More on GitHub</span><i class="fa-brands fa-github"></i></a>
         </div>
       </div>
+      </div>
     </article>
   </section>
 
@@ -290,12 +304,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-left:var(--sidebar
       <h2 id="valuesTitle">Our approach to <span class="gradient">better software.</span></h2>
       <p id="valuesCopy">We want technology to be useful, understandable, and shaped by the people who use it.</p>
     </div>
-    <div class="values-wrap">
-      <article class="value-main"><i class="fa-solid fa-code"></i><h3 id="value1Title">Open development</h3><p id="value1Desc">We share project code where available and welcome feedback, ideas, and contributions.</p></article>
-      <div class="value-stack">
-        <article class="value-sub"><i class="fa-solid fa-user-shield"></i><div><h3 id="value2Title">Privacy-minded</h3><p id="value2Desc">We value tools that respect users and help them stay in control of their experience.</p></div></article>
-        <article class="value-sub"><i class="fa-solid fa-people-group"></i><div><h3 id="value3Title">Community first</h3><p id="value3Desc">We listen to the community and use feedback to guide improvements and priorities.</p></div></article>
-      </div>
+    <div class="values-timeline">
+      <article class="value-step"><span class="step-num">01</span><h3 id="value1Title">Open development</h3><p id="value1Desc">We share project code where available and welcome feedback, ideas, and contributions.</p></article>
+      <article class="value-step"><span class="step-num">02</span><h3 id="value2Title">Privacy-minded</h3><p id="value2Desc">We value tools that respect users and help them stay in control of their experience.</p></article>
+      <article class="value-step"><span class="step-num">03</span><h3 id="value3Title">Community first</h3><p id="value3Desc">We listen to the community and use feedback to guide improvements and priorities.</p></article>
     </div>
   </section>
 
