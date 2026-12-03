@@ -25,12 +25,12 @@
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 20px);}
+html.splash-lock, html.splash-lock body{overflow:hidden;height:100%;}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-/* Fundo estático (antes era animado, agora é só gradiente fixo = muito mais rápido) */
 body::before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
@@ -59,6 +59,141 @@ h1,h2,h3,h4,p{margin-top:0;}
 .container{width:min(1140px, calc(100% - 48px));margin-inline:auto;}
 section{padding:88px 0;position:relative;}
 
+/* ============================================
+   SPLASH — WELCOME
+   ============================================ */
+.splash{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 40%, #0b1420 0%, #050810 70%, #03060c 100%);
+  overflow:hidden;
+  transition:opacity .8s var(--ease-out), visibility .8s var(--ease-out);
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+
+/* Estrelas/partículas */
+.splash-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.splash-stars span{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--frost);opacity:0;
+  box-shadow:0 0 6px rgba(205,238,255,.9);
+  animation:starAppear 1.2s var(--ease-out) forwards, starPulse 3s ease-in-out infinite;
+}
+@keyframes starAppear{to{opacity:.85;}}
+@keyframes starPulse{
+  0%,100%{opacity:.4;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.3);}
+}
+
+/* Glow atrás do texto */
+.splash-glow{
+  position:absolute;width:min(90vw,900px);height:min(90vw,900px);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(143,214,255,.18) 0%, rgba(178,164,255,.08) 35%, transparent 65%);
+  filter:blur(30px);
+  opacity:0;transform:scale(.7);
+  animation:glowIn 1.8s var(--ease-out) .2s forwards;
+}
+@keyframes glowIn{
+  to{opacity:1;transform:scale(1);}
+}
+
+/* Container da palavra */
+.splash-word{
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;
+  font-size:clamp(3.2rem, 16vw, 12rem);
+  letter-spacing:-.04em;
+  line-height:1;
+  position:relative;z-index:2;
+  user-select:none;
+  padding:0 20px;
+}
+.splash-word .char{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(120%) rotate(8deg);
+  filter:blur(8px);
+  animation:charIn .9s var(--ease-out) forwards;
+  background:linear-gradient(180deg,#eef7ff 0%, var(--frost) 45%, var(--ice) 70%, var(--violet) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(143,214,255,.4);
+}
+.splash-word .char.space{width:.3em;}
+/* stagger — cada letra entra 90ms depois da anterior */
+.splash-word .char:nth-child(1){animation-delay:.35s;}
+.splash-word .char:nth-child(2){animation-delay:.45s;}
+.splash-word .char:nth-child(3){animation-delay:.55s;}
+.splash-word .char:nth-child(4){animation-delay:.65s;}
+.splash-word .char:nth-child(5){animation-delay:.75s;}
+.splash-word .char:nth-child(6){animation-delay:.85s;}
+.splash-word .char:nth-child(7){animation-delay:.95s;}
+@keyframes charIn{
+  0%{opacity:0;transform:translateY(120%) rotate(8deg);filter:blur(8px);}
+  60%{opacity:1;filter:blur(0);}
+  100%{opacity:1;transform:translateY(0) rotate(0);filter:blur(0);}
+}
+
+/* Linha decorativa sob a palavra */
+.splash-underline{
+  margin-top:24px;height:2px;width:0;
+  background:linear-gradient(90deg,transparent,var(--ice),var(--violet),transparent);
+  animation:lineIn 1s var(--ease-out) 1.2s forwards;
+  position:relative;z-index:2;
+}
+@keyframes lineIn{to{width:min(70vw,520px);}}
+
+/* Subtítulo (tagline pequena) */
+.splash-tagline{
+  margin-top:20px;color:var(--muted);
+  font-size:clamp(.85rem,1.5vw,1rem);letter-spacing:.3em;text-transform:uppercase;
+  opacity:0;transform:translateY(10px);
+  animation:fadeUp .8s var(--ease-out) 1.4s forwards;
+  position:relative;z-index:2;text-align:center;padding:0 20px;
+}
+@keyframes fadeUp{to{opacity:.75;transform:translateY(0);}}
+
+/* Botão "scroll down" */
+.splash-scroll{
+  position:absolute;bottom:max(30px, 5vh);left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--muted);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+  cursor:pointer;border:none;background:none;font-family:inherit;
+  opacity:0;
+  animation:fadeUp .8s var(--ease-out) 1.9s forwards;
+  z-index:3;
+  transition:color .2s var(--ease);
+}
+.splash-scroll:hover{color:var(--ice);}
+.splash-scroll .chev{
+  width:22px;height:22px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(45deg);
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0) rotate(45deg);}
+  50%{transform:translateY(8px) rotate(45deg);}
+}
+
+/* Botão fechar (skip) */
+.splash-skip{
+  position:absolute;top:24px;right:24px;z-index:4;
+  width:42px;height:42px;border-radius:11px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+  color:var(--muted);cursor:pointer;display:grid;place-items:center;
+  font-size:1rem;opacity:0;
+  animation:fadeUp .6s var(--ease-out) 2.2s forwards;
+  transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.splash-skip:hover{
+  background:rgba(143,214,255,.1);color:var(--ice);border-color:rgba(143,214,255,.4);
+}
+
+/* Bloco de conteúdo que aparece atrás */
+main, footer{transition:opacity .8s var(--ease-out), transform .8s var(--ease-out);}
+main.dimmed, footer.dimmed{opacity:0;transform:scale(.98);}
+
 /* ---------- Buttons ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -66,7 +201,6 @@ section{padding:88px 0;position:relative;}
   text-decoration:none;font-weight:600;font-size:.94rem;cursor:pointer;
   transition:transform .22s var(--ease-out), background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
   font-family:inherit;
-  will-change:transform;
 }
 .btn:hover{transform:translateY(-2px);}
 .btn:active{transform:translateY(0) scale(.98);}
@@ -109,7 +243,6 @@ section{padding:88px 0;position:relative;}
   padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;
   font-size:.9rem;font-weight:500;
   transition:color .2s var(--ease), background .2s var(--ease);
-  position:relative;
 }
 .nav-links a i{font-size:.8rem;opacity:.8;transition:opacity .2s var(--ease);}
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04);}
@@ -155,7 +288,7 @@ section{padding:88px 0;position:relative;}
 .mobile-nav a i{width:18px;color:var(--ice);font-size:.9rem;text-align:center;}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);}
 .reveal.visible{opacity:1;transform:translateY(0);}
 
@@ -194,7 +327,7 @@ section{padding:88px 0;position:relative;}
 .hero-card h4{margin:0 0 2px;font-size:.95rem;font-weight:600;}
 .hero-card p{margin:0;color:var(--muted);font-size:.82rem;}
 
-/* ---------- Stat row (com bandeira PT) ---------- */
+/* ---------- Stat row ---------- */
 .stat-row{
   display:grid;grid-template-columns:repeat(3,1fr);
   border:1px solid var(--line);border-radius:var(--radius);
@@ -212,11 +345,25 @@ section{padding:88px 0;position:relative;}
   display:block;font-family:"Space Grotesk",sans-serif;font-size:1.7rem;
   letter-spacing:-.02em;line-height:1.1;
 }
-/* Bandeira PT em SVG */
-.stat-flag{
-  width:44px;height:30px;border-radius:4px;display:block;
-  box-shadow:0 2px 8px -2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08);
+
+/* ====== BANDEIRA PT — versão detalhada ====== */
+.pt-flag{
+  width:48px;height:32px;display:block;
+  border-radius:4px;
+  box-shadow:
+    0 2px 8px -2px rgba(0,0,0,.5),
+    0 0 0 1px rgba(255,255,255,.1),
+    0 0 20px -6px rgba(0,163,101,.5);
   margin:4px 0 2px;
+  overflow:hidden;
+  transition:transform .3s var(--ease-out), box-shadow .3s var(--ease);
+}
+.stat-row > div:hover .pt-flag{
+  transform:scale(1.08) rotate(-2deg);
+  box-shadow:
+    0 4px 12px -2px rgba(0,0,0,.6),
+    0 0 0 1px rgba(255,255,255,.2),
+    0 0 28px -4px rgba(218,2,14,.55);
 }
 .stat-row span{color:var(--muted);font-size:.82rem;}
 
@@ -237,7 +384,6 @@ section{padding:88px 0;position:relative;}
   background:var(--surface);
   transition:border-color .3s var(--ease), transform .3s var(--ease-out), box-shadow .3s var(--ease);
   position:relative;
-  will-change:transform;
 }
 .project-card:hover{
   border-color:rgba(143,214,255,.28);
@@ -369,7 +515,7 @@ summary{
 }
 summary::-webkit-details-marker{display:none;}
 summary::after{content:"+";color:var(--ice);font-size:1.3rem;font-weight:400;transition:transform .25s var(--ease-out);}
-details[open] summary::after{content:"−";transform:rotate(0);}
+details[open] summary::after{content:"−";}
 details p{color:var(--muted);margin:14px 0 0;font-size:.92rem;}
 
 /* ---------- Support + Contact ---------- */
@@ -411,7 +557,7 @@ footer{
 .footer-links a{color:#9ba8bd;text-decoration:none;font-size:.86rem;transition:color .2s var(--ease);}
 .footer-links a:hover{color:var(--text);}
 
-/* ---------- Perf: skip rendering offscreen ---------- */
+/* ---------- Perf ---------- */
 section:not(.hero){content-visibility:auto;contain-intrinsic-size:1px 800px;}
 
 /* ---------- Reduced motion ---------- */
@@ -419,6 +565,7 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:1px 800px;}
   *{transition:none !important;animation:none !important;}
   html{scroll-behavior:auto;}
   .reveal{opacity:1;transform:none;}
+  .splash{display:none !important;}
 }
 
 /* ---------- Responsive ---------- */
@@ -439,11 +586,44 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:1px 800px;}
   .project-body{grid-template-columns:1fr;gap:16px;padding:22px;}
   .support-strip{flex-direction:column;align-items:flex-start;padding:26px 22px;}
   .hero-actions .btn{flex:1 1 auto;}
-  .stat-flag{width:52px;height:35px;}
+  .pt-flag{width:56px;height:38px;}
+  .splash-word{font-size:clamp(2.5rem, 20vw, 5rem);}
+  .splash-skip{top:16px;right:16px;width:38px;height:38px;}
+  .splash-scroll{bottom:max(24px, 4vh);}
 }
 </style>
 </head>
 <body>
+
+<!-- ============================================
+     SPLASH — WELCOME (aparece 1x por sessão)
+     ============================================ -->
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="Welcome to FTCloud">
+  <div class="splash-stars" id="splashStars" aria-hidden="true"></div>
+  <div class="splash-glow" aria-hidden="true"></div>
+
+  <button class="splash-skip" id="splashSkip" type="button" aria-label="Skip intro">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+
+  <h1 class="splash-word" aria-label="Welcome">
+    <span class="char" aria-hidden="true">W</span>
+    <span class="char" aria-hidden="true">E</span>
+    <span class="char" aria-hidden="true">L</span>
+    <span class="char" aria-hidden="true">C</span>
+    <span class="char" aria-hidden="true">O</span>
+    <span class="char" aria-hidden="true">M</span>
+    <span class="char" aria-hidden="true">E</span>
+  </h1>
+
+  <div class="splash-underline" aria-hidden="true"></div>
+  <p class="splash-tagline" id="splashTagline">FTCloud Company</p>
+
+  <button class="splash-scroll" id="splashScroll" type="button" aria-label="Scroll down to explore">
+    <span id="splashScrollText">Scroll to explore</span>
+    <span class="chev" aria-hidden="true"></span>
+  </button>
+</div>
 
 <!-- ================= NAV ================= -->
 <nav class="nav" id="topNav">
@@ -527,14 +707,24 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:1px 800px;}
       <div><strong>3+</strong><span id="statProjects">Active projects</span></div>
       <div><strong>100%</strong><span id="statOpen">Open source</span></div>
       <div>
-        <!-- Bandeira de Portugal em SVG -->
-        <svg class="stat-flag" viewBox="0 0 60 40" aria-label="Portugal" role="img">
+        <!-- Bandeira PT detalhada -->
+        <svg class="pt-flag" viewBox="0 0 60 40" role="img" aria-label="Portugal">
+          <!-- metade vermelha -->
           <rect width="60" height="40" fill="#da020e"/>
-          <rect x="24" width="36" height="40" fill="#00853f"/>
-          <circle cx="24" cy="20" r="9.5" fill="#fbd600"/>
-          <circle cx="24" cy="20" r="5.5" fill="#da020e"/>
-          <circle cx="24" cy="20" r="3.2" fill="#fff"/>
-          <circle cx="24" cy="20" r="1.8" fill="#003399"/>
+          <!-- metade verde -->
+          <rect x="24" width="36" height="40" fill="#006600"/>
+          <!-- esfera armilar (amarela) -->
+          <circle cx="24" cy="20" r="9" fill="#ffcc00"/>
+          <!-- escudo branco central -->
+          <path d="M24 12.5 C20.5 12.5 18 14.5 18 17 C18 20 20 22.5 24 23 C28 22.5 30 20 30 17 C30 14.5 27.5 12.5 24 12.5 Z" fill="#fff" stroke="#003399" stroke-width="0.6"/>
+          <!-- cinco quinas azuis -->
+          <circle cx="24" cy="15.5" r="0.9" fill="#003399"/>
+          <circle cx="21.5" cy="17.5" r="0.9" fill="#003399"/>
+          <circle cx="26.5" cy="17.5" r="0.9" fill="#003399"/>
+          <circle cx="22.5" cy="20" r="0.9" fill="#003399"/>
+          <circle cx="25.5" cy="20" r="0.9" fill="#003399"/>
+          <!-- castelo (traço vermelho) -->
+          <rect x="21.5" y="17.2" width="5" height="3.5" fill="none" stroke="#da020e" stroke-width="0.5"/>
         </svg>
         <span id="statBase">Made in Portugal</span>
       </div>
@@ -708,6 +898,120 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:1px 800px;}
 </footer>
 
 <script>
+/* ================= SPLASH — WELCOME ================= */
+(function(){
+  const splash = document.getElementById("splash");
+  if(!splash) return;
+
+  const KEY = "ftcloud-splash-shown";
+  let shown = false;
+  try{ shown = sessionStorage.getItem(KEY) === "1"; }catch(e){}
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if(shown || reduced){
+    // já viu: remove imediatamente e liberta scroll
+    splash.remove();
+    document.documentElement.classList.remove("splash-lock");
+    document.querySelectorAll("main,footer").forEach(el=>el.classList.remove("dimmed"));
+    return;
+  }
+
+  // Primeira vez: bloqueia scroll e esconde conteúdo
+  document.documentElement.classList.add("splash-lock");
+  document.querySelectorAll("main,footer").forEach(el=>el.classList.add("dimmed"));
+
+  // Partículas
+  const starsBox = document.getElementById("splashStars");
+  if(starsBox){
+    const N = 40;
+    for(let i=0;i<N;i++){
+      const s = document.createElement("span");
+      s.style.left = Math.random()*100 + "%";
+      s.style.top = Math.random()*100 + "%";
+      s.style.animationDelay = (Math.random()*2) + "s, " + (Math.random()*3) + "s";
+      const size = 1 + Math.random()*2;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      starsBox.appendChild(s);
+    }
+  }
+
+  let closed = false;
+  function closeSplash(){
+    if(closed) return;
+    closed = true;
+    try{ sessionStorage.setItem(KEY, "1"); }catch(e){}
+
+    splash.classList.add("hide");
+    document.documentElement.classList.remove("splash-lock");
+    document.querySelectorAll("main,footer").forEach(el=>el.classList.remove("dimmed"));
+
+    // remove do DOM depois da transição
+    setTimeout(()=>splash.remove(), 900);
+  }
+
+  // Auto-dismiss depois de 6.5s (tempo para ler e apreciar)
+  const auto = setTimeout(closeSplash, 6500);
+
+  // Fechar ao clicar em qualquer lado
+  splash.addEventListener("click", (e)=>{
+    // se clicarem no skip, deixa o handler dele tratar
+    if(e.target.closest("#splashSkip")) return;
+    clearTimeout(auto);
+    closeSplash();
+  });
+
+  // Fechar ao fazer scroll
+  window.addEventListener("wheel", ()=>{ if(!closed){clearTimeout(auto); closeSplash();} }, {passive:true, once:true});
+  window.addEventListener("touchmove", ()=>{ if(!closed){clearTimeout(auto); closeSplash();} }, {passive:true, once:true});
+
+  // Fechar com tecla Escape / Enter / Space
+  window.addEventListener("keydown", (e)=>{
+    if(closed) return;
+    if(["Escape","Enter"," ","ArrowDown"].includes(e.key)){
+      clearTimeout(auto);
+      closeSplash();
+    }
+  });
+
+  // Skip explícito
+  document.getElementById("splashSkip").addEventListener("click", (e)=>{
+    e.stopPropagation();
+    clearTimeout(auto);
+    closeSplash();
+  });
+
+  // "Scroll to explore" → fecha e faz scroll aos projetos
+  document.getElementById("splashScroll").addEventListener("click", (e)=>{
+    e.stopPropagation();
+    clearTimeout(auto);
+    closeSplash();
+    setTimeout(()=>{
+      document.getElementById("projects")?.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 700);
+  });
+
+  // Traduções do splash
+  window.__splashTexts = {
+    en:{ tagline:"FTCloud Company", scroll:"Scroll to explore", skip:"Skip intro" },
+    pt:{ tagline:"FTCloud Company", scroll:"Scroll para explorar", skip:"Saltar intro" }
+  };
+  window.__applySplashLang = function(lang){
+    const t = window.__splashTexts[lang] || window.__splashTexts.en;
+    const tag = document.getElementById("splashTagline");
+    const sc  = document.getElementById("splashScrollText");
+    const sk  = document.getElementById("splashSkip");
+    if(tag) tag.textContent = t.tagline;
+    if(sc)  sc.textContent  = t.scroll;
+    if(sk)  sk.setAttribute("aria-label", t.skip);
+  };
+  try{
+    const cur = localStorage.getItem("ftcloud-lang") || "en";
+    window.__applySplashLang(cur);
+  }catch(e){ window.__applySplashLang("en"); }
+})();
+
 /* ================= i18n ================= */
 const dict = {
   en:{
@@ -868,6 +1172,8 @@ function setLang(lang){
     enBtn.setAttribute("aria-pressed",String(lang==="en"));
   }
 
+  if(window.__applySplashLang) window.__applySplashLang(lang);
+
   try{ localStorage.setItem("ftcloud-lang",lang); }catch(e){}
 }
 
@@ -892,7 +1198,7 @@ mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
   menuButton.innerHTML='<i class="fa-solid fa-bars"></i>';
 }));
 
-/* ================= Nav scroll state + scroll spy (throttled with rAF) ================= */
+/* ================= Nav scroll state + scroll spy ================= */
 const topNav = document.getElementById("topNav");
 const sections = ["projects","values","about","faq","contact"];
 const navMap = {projects:"navProjects", values:"navApproach", about:"navAbout", faq:"navFaq", contact:"navContact"};
