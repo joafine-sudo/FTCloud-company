@@ -1238,7 +1238,7 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
 }
 
 /* ================= Reveal on scroll ================= */
-let revealObserver;
+var revealObserver;
 function observeReveals(){
   if(!revealObserver){
     revealObserver = new IntersectionObserver((entries)=>{
