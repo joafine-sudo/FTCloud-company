@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b12">
+<meta name="theme-color" content="#05080f">
 <title id="metaTitle">FTCloud Company — Open-source software, built with purpose</title>
-<meta id="metaDesc" name="description" content="FTCloud Company builds community-driven software, including Frost Client and Private Browser.">
+<meta id="metaDesc" name="description" content="FTCloud Company builds community-driven software, including Frost Client, Private Browser and FC Shield Antivirus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{
   color-scheme: dark;
-  --bg:#070b12; --surface:#0d1420; --surface-2:#111a28; --surface-3:#16202f;
-  --text:#eef2f8; --muted:#8d99ad; --muted-2:#6b7890;
-  --ice:#8fd6ff; --frost:#cdeeff; --violet:#b2a4ff; --amber:#f2a35f;
-  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.14);
-  --radius:18px; --radius-sm:12px;
-  --nav-h:64px;
-  --shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  --bg:#05080f; --surface:#0b111d; --surface-2:#101829; --surface-3:#162238;
+  --text:#f0f4fa; --muted:#8c9ab0; --muted-2:#627088;
+  --ice:#7dd3fc; --frost:#bae6fd; --violet:#a78bfa; --amber:#fbbf24; --emerald:#34d399; --rose:#fb7185;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.15);
+  --radius:20px; --radius-sm:12px;
+  --nav-h:68px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75);
   --ease:cubic-bezier(.22,.61,.36,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
@@ -30,172 +30,194 @@ body{
   font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+
+/* ---------- Ambient Background & Particles ---------- */
+.ambient-bg{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;overflow:hidden;
   background:
-    radial-gradient(900px circle at 85% -10%, rgba(80,160,210,.16), transparent 55%),
-    radial-gradient(700px circle at -5% 70%, rgba(130,100,220,.10), transparent 55%),
-    radial-gradient(600px circle at 50% 110%, rgba(143,214,255,.06), transparent 60%);
-  background-repeat:no-repeat;
-  animation:blobDrift 24s ease-in-out infinite alternate;
+    radial-gradient(950px circle at 85% -5%, rgba(56,189,248,.16), transparent 55%),
+    radial-gradient(750px circle at -5% 65%, rgba(167,139,250,.12), transparent 55%),
+    radial-gradient(650px circle at 50% 105%, rgba(251,191,36,.06), transparent 60%);
+  animation:blobDrift 22s ease-in-out infinite alternate;
 }
 @keyframes blobDrift{
-  0%{background-position:0% 0%, 0% 0%, 0% 0%;}
-  100%{background-position:4% 6%, -6% -4%, 3% -3%;}
+  0%{transform:scale(1) translate(0,0);}
+  100%{transform:scale(1.06) translate(-2%, 2%);}
 }
 body::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.35;
   background-image:
-    linear-gradient(rgba(143,214,255,.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143,214,255,.03) 1px, transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-  mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+    linear-gradient(rgba(125,211,252,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,211,252,.035) 1px, transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 15%, #000 0%, transparent 75%);
+  mask-image:radial-gradient(ellipse at 50% 15%, #000 0%, transparent 75%);
 }
+#particleCanvas{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+}
+
 a{color:inherit;} button,a{-webkit-tap-highlight-color:transparent;}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:6px;}
 h1,h2,h3,h4,.brand{font-family:"Space Grotesk",sans-serif;letter-spacing:-.025em;}
 h1,h2,h3,h4,p{margin-top:0;}
 .muted{color:var(--muted);}
+
 .gradient{
-  background:linear-gradient(100deg,var(--ice),var(--frost) 55%,var(--violet));
-  background-size:200% auto;
+  background:linear-gradient(100deg,var(--ice),var(--frost) 45%,var(--violet) 80%,var(--ice));
+  background-size:220% auto;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:gradientShift 6s ease-in-out infinite alternate;
+  animation:gradientShift 5s linear infinite;
 }
 @keyframes gradientShift{
   0%{background-position:0% 50%;}
-  100%{background-position:100% 50%;}
+  100%{background-position:220% 50%;}
 }
-.container{width:min(1140px, calc(100% - 48px));margin-inline:auto;}
-section{padding:72px 0;position:relative;}
+
+.container{width:min(1160px, calc(100% - 48px));margin-inline:auto;}
+section{padding:76px 0;position:relative;}
 
 /* ============================================
-   PÁGINAS — SPA com transição
+   SPA PAGES & TRANSITIONS
    ============================================ */
-.page{
-  display:none;
-  animation:pageIn .5s var(--ease-out);
-}
+.page{display:none;animation:pageIn .55s var(--ease-out);}
 .page.active{display:block;}
 @keyframes pageIn{
-  from{opacity:0;transform:translateY(12px);}
-  to{opacity:1;transform:translateY(0);}
+  from{opacity:0;transform:translateY(16px) scale(.995);}
+  to{opacity:1;transform:translateY(0) scale(1);}
 }
 
 /* ---------- Scroll progress ---------- */
 .scroll-progress{
   position:fixed;top:0;left:0;height:3px;width:0%;z-index:200;
   background:linear-gradient(90deg,var(--ice),var(--violet),var(--amber));
-  background-size:200% 100%;
-  box-shadow:0 0 12px rgba(143,214,255,.5);
-  transition:width .12s linear;
+  box-shadow:0 0 14px rgba(125,211,252,.65);
+  transition:width .1s linear;
 }
 
-/* ---------- Cursor glow (desktop only) ---------- */
+/* ---------- Cursor glow ---------- */
 .cursor-glow{display:none;}
 @media (hover:hover) and (pointer:fine){
   .cursor-glow{
-    display:block;position:fixed;top:0;left:0;width:440px;height:440px;
-    border-radius:50%;pointer-events:none;z-index:1;
-    background:radial-gradient(circle, rgba(143,214,255,.10), transparent 70%);
+    display:block;position:fixed;top:0;left:0;width:480px;height:480px;
+    border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle, rgba(125,211,252,.09), transparent 68%);
     transform:translate(-50%,-50%);will-change:transform;
     opacity:0;transition:opacity .4s var(--ease);
   }
   .cursor-glow.active{opacity:1;}
 }
 
-/* ---------- Reveal-on-scroll ---------- */
+/* ---------- Reveal animations ---------- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);}
 .reveal.visible{opacity:1;transform:translateY(0);}
-.preview-grid .reveal:nth-child(1),.values-grid .reveal:nth-child(1),.projects-grid .reveal:nth-child(1),.contact-grid .reveal:nth-child(1){transition-delay:.04s;}
-.preview-grid .reveal:nth-child(2),.values-grid .reveal:nth-child(2),.projects-grid .reveal:nth-child(2),.contact-grid .reveal:nth-child(2){transition-delay:.14s;}
-.preview-grid .reveal:nth-child(3),.values-grid .reveal:nth-child(3),.projects-grid .reveal:nth-child(3){transition-delay:.24s;}
-.preview-grid .reveal:nth-child(4),.projects-grid .reveal:nth-child(4){transition-delay:.34s;}
-.stat-row .reveal:nth-child(1){transition-delay:.04s;}
-.stat-row .reveal:nth-child(2){transition-delay:.12s;}
-.stat-row .reveal:nth-child(3){transition-delay:.2s;}
-.faq-grid .reveal:nth-child(1){transition-delay:.03s;}
-.faq-grid .reveal:nth-child(2){transition-delay:.1s;}
-.faq-grid .reveal:nth-child(3){transition-delay:.17s;}
-.faq-grid .reveal:nth-child(4){transition-delay:.24s;}
+.stagger > *:nth-child(1){transition-delay:.04s;}
+.stagger > *:nth-child(2){transition-delay:.12s;}
+.stagger > *:nth-child(3){transition-delay:.20s;}
+.stagger > *:nth-child(4){transition-delay:.28s;}
 
 /* ---------- Back to top ---------- */
 .back-to-top{
-  position:fixed;right:20px;bottom:20px;z-index:150;width:46px;height:46px;
-  border-radius:50%;border:1px solid var(--line-2);background:var(--surface-2);
-  color:var(--ice);display:grid;place-items:center;cursor:pointer;
+  position:fixed;right:22px;bottom:22px;z-index:150;width:46px;height:46px;
+  border-radius:50%;border:1px solid var(--line-2);background:rgba(16,24,41,.85);
+  backdrop-filter:blur(10px);color:var(--ice);display:grid;place-items:center;cursor:pointer;
   opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
-  transition:opacity .3s var(--ease), transform .3s var(--ease-out), background .2s var(--ease);
+  transition:opacity .3s var(--ease), transform .3s var(--ease-out), background .2s var(--ease), border-color .2s;
   box-shadow:var(--shadow);
 }
 .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0) scale(1);}
-.back-to-top:hover{background:var(--surface-3);transform:translateY(-3px) scale(1.05);}
-
-/* ---------- Button ripple ---------- */
-.btn{position:relative;overflow:hidden;isolation:isolate;}
-.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rippleAnim .65s ease-out forwards;z-index:0;}
-@keyframes rippleAnim{to{transform:scale(3.4);opacity:0;}}
-
-/* ---------- Tilt perspective wrappers ---------- */
-@media (hover:hover) and (pointer:fine){
-  .projects-grid,.preview-grid,.values-grid{perspective:1200px;}
-  .project-card,.preview-card,.value-card{transition:transform .35s var(--ease-out), border-color .3s var(--ease), box-shadow .3s var(--ease);}
-}
+.back-to-top:hover{background:var(--surface-3);border-color:var(--ice);transform:translateY(-3px) scale(1.06);}
 
 /* ---------- Buttons ---------- */
 .btn{
+  position:relative;overflow:hidden;isolation:isolate;
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  min-height:46px;padding:11px 20px;border-radius:12px;border:1px solid transparent;
+  min-height:46px;padding:11px 22px;border-radius:12px;border:1px solid transparent;
   text-decoration:none;font-weight:600;font-size:.94rem;cursor:pointer;
   transition:transform .22s var(--ease-out), background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
   font-family:inherit;
 }
 .btn:hover{transform:translateY(-2px);}
 .btn:active{transform:translateY(0) scale(.98);}
-.btn-primary{background:var(--ice);color:#06131c;box-shadow:0 8px 24px -8px rgba(143,214,255,.5);}
-.btn-primary:hover{background:var(--frost);box-shadow:0 14px 32px -8px rgba(143,214,255,.75);}
-.btn-outline{background:rgba(255,255,255,.02);border-color:var(--line-2);color:var(--text);}
-.btn-outline:hover{border-color:rgba(143,214,255,.5);background:rgba(143,214,255,.06);}
-.btn-amber{background:var(--amber);color:#2a1505;}
-.btn-amber:hover{background:#ffc089;}
+.btn-primary{
+  background:linear-gradient(135deg, var(--ice), #38bdf8);
+  color:#041019;box-shadow:0 10px 28px -8px rgba(125,211,252,.55);
+}
+.btn-primary:hover{background:linear-gradient(135deg, var(--frost), var(--ice));box-shadow:0 16px 36px -8px rgba(125,211,252,.8);}
+.btn-outline{background:rgba(255,255,255,.03);border-color:var(--line-2);color:var(--text);backdrop-filter:blur(8px);}
+.btn-outline:hover{border-color:rgba(125,211,252,.55);background:rgba(125,211,252,.08);}
+.btn-amber{background:linear-gradient(135deg, var(--amber), #f59e0b);color:#231102;box-shadow:0 10px 25px -8px rgba(251,191,36,.45);}
+.btn-amber:hover{filter:brightness(1.08);}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rippleAnim .65s ease-out forwards;z-index:0;}
+@keyframes rippleAnim{to{transform:scale(3.4);opacity:0;}}
+
+/* ---------- Most Popular Badge ---------- */
+.popular-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  font-family:"Space Grotesk",sans-serif;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;
+  color:#1f1100;
+  background:linear-gradient(135deg, #fde047, #fbbf24 55%, #f59e0b);
+  box-shadow:0 0 18px rgba(251,191,36,.45);
+  animation:badgeGlow 2.6s ease-in-out infinite;
+  white-space:nowrap;
+}
+.popular-badge i{font-size:.68rem;color:#78350f;}
+@keyframes badgeGlow{
+  0%,100%{box-shadow:0 0 12px rgba(251,191,36,.35);transform:scale(1);}
+  50%{box-shadow:0 0 22px rgba(251,191,36,.75);transform:scale(1.03);}
+}
+
+/* ---------- Spotlight Card Effect ---------- */
+.spotlight-card{
+  --mouse-x:50%; --mouse-y:50%;
+  position:relative;overflow:hidden;
+}
+.spotlight-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(450px circle at var(--mouse-x) var(--mouse-y), rgba(125,211,252,.11), transparent 45%);
+  opacity:0;transition:opacity .35s var(--ease);
+}
+.spotlight-card:hover::after{opacity:1;}
 
 /* ---------- Navigation ---------- */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
   display:flex;align-items:center;
-  background:rgba(7,11,18,.72);
-  backdrop-filter:blur(14px) saturate(140%);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(5,8,15,.72);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
   border-bottom:1px solid var(--line);
-  transition:background .25s var(--ease), border-color .25s var(--ease);
+  transition:background .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
 }
-.nav.scrolled{background:rgba(7,11,18,.92);border-bottom-color:var(--line-2);}
+.nav.scrolled{background:rgba(5,8,15,.92);border-bottom-color:var(--line-2);box-shadow:0 10px 30px -15px rgba(0,0,0,.8);}
 .nav-inner{
-  width:min(1140px, calc(100% - 48px));margin-inline:auto;
+  width:min(1160px, calc(100% - 48px));margin-inline:auto;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
 .brand{
-  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:700;
+  display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;
   text-decoration:none;flex-shrink:0;
 }
 .brand-mark{
-  display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
-  color:#dff1ff;background:linear-gradient(150deg,#1d3a5a,#131a2b);
-  border:1px solid rgba(143,214,255,.25);font-size:.9rem;
-  transition:transform .3s var(--ease-out);
+  display:grid;place-items:center;width:36px;height:36px;border-radius:10px;
+  color:#e0f2fe;background:linear-gradient(145deg,#0284c7,#1e1b4b);
+  border:1px solid rgba(125,211,252,.35);font-size:.95rem;
+  box-shadow:0 0 20px rgba(56,189,248,.25);
+  transition:transform .35s var(--ease-out);
 }
-.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.05);}
+.brand:hover .brand-mark{transform:rotate(-10deg) scale(1.08);}
 .nav-links{display:flex;align-items:center;gap:4px;}
 .nav-links a{
   display:inline-flex;align-items:center;gap:8px;
-  padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;
+  padding:8px 14px;border-radius:10px;color:var(--muted);text-decoration:none;
   font-size:.9rem;font-weight:500;position:relative;
   transition:color .2s var(--ease), background .2s var(--ease);
 }
-.nav-links a i{font-size:.8rem;opacity:.8;transition:opacity .2s var(--ease);}
-.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04);}
-.nav-links a.active{color:var(--text);background:rgba(143,214,255,.10);}
+.nav-links a i{font-size:.82rem;opacity:.8;transition:opacity .2s var(--ease);}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05);}
+.nav-links a.active{color:var(--text);background:rgba(125,211,252,.12);}
 .nav-links a.active i{color:var(--ice);opacity:1;}
 .nav-links a.active::after{
   content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;
@@ -203,21 +225,21 @@ section{padding:72px 0;position:relative;}
 }
 .nav-right{display:flex;align-items:center;gap:10px;}
 .lang-switch{
-  display:flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;
-  background:rgba(255,255,255,.02);
+  display:flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;
+  background:rgba(255,255,255,.03);
 }
 .lang-switch button{
   border:none;background:transparent;cursor:pointer;
   padding:7px 11px;display:grid;place-items:center;
   transition:background .2s var(--ease), opacity .2s var(--ease);
-  opacity:.55;
+  opacity:.5;
 }
 .lang-switch button:hover{opacity:.9;}
-.lang-switch button.active{background:rgba(143,214,255,.16);opacity:1;}
-.flag-svg{width:22px;height:15px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.25);}
+.lang-switch button.active{background:rgba(125,211,252,.18);opacity:1;}
+.flag-svg{width:22px;height:15px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.3);}
 .menu-button{
   display:none;border:1px solid var(--line-2);background:var(--surface);
-  color:var(--text);border-radius:9px;width:40px;height:40px;cursor:pointer;
+  color:var(--text);border-radius:10px;width:40px;height:40px;cursor:pointer;
   place-items:center;transition:background .2s var(--ease);
 }
 .menu-button:hover{background:var(--surface-2);}
@@ -225,105 +247,122 @@ section{padding:72px 0;position:relative;}
 /* ---------- Mobile nav ---------- */
 .mobile-nav{
   position:fixed;inset:var(--nav-h) 0 0 0;z-index:99;
-  background:rgba(7,11,18,.98);
-  padding:24px;display:none;flex-direction:column;gap:4px;overflow:auto;
+  background:rgba(5,8,15,.98);backdrop-filter:blur(16px);
+  padding:24px;display:none;flex-direction:column;gap:6px;overflow:auto;
 }
-.mobile-nav.open{display:flex;animation:slideDown .22s var(--ease-out);}
+.mobile-nav.open{display:flex;animation:slideDown .25s var(--ease-out);}
 .mobile-nav a{
-  padding:14px 16px;border-radius:11px;color:var(--text);text-decoration:none;
+  padding:14px 16px;border-radius:12px;color:var(--text);text-decoration:none;
   font-weight:600;font-size:1rem;border:1px solid transparent;
   display:flex;align-items:center;gap:12px;
   transition:background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease-out);
 }
 .mobile-nav a:hover,.mobile-nav a.active{
-  background:rgba(143,214,255,.08);border-color:var(--line);transform:translateX(4px);
+  background:rgba(125,211,252,.1);border-color:var(--line-2);transform:translateX(4px);
 }
-.mobile-nav a i{width:18px;color:var(--ice);font-size:.9rem;text-align:center;}
+.mobile-nav a i{width:18px;color:var(--ice);font-size:.95rem;text-align:center;}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
 
-/* ---------- Page header (para páginas internas) ---------- */
+/* ---------- Page header ---------- */
 .page-header{padding:calc(var(--nav-h) + 56px) 0 40px;}
-.page-header h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin-bottom:14px;letter-spacing:-.03em;}
-.page-header p{color:var(--muted);font-size:1.05rem;max-width:600px;margin:0;}
+.page-header h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin-bottom:14px;letter-spacing:-.03em;}
+.page-header p{color:var(--muted);font-size:1.05rem;max-width:620px;margin:0;}
 
-/* ---------- Hero (só na Home) ---------- */
-.hero{padding:calc(var(--nav-h) + 72px) 0 64px;}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+/* ---------- Hero ---------- */
+.hero{padding:calc(var(--nav-h) + 64px) 0 56px;}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;}
 .eyebrow{
   display:inline-flex;align-items:center;gap:9px;color:var(--ice);
-  font-size:.8rem;font-weight:600;margin-bottom:16px;
-  padding:6px 12px;border:1px solid rgba(143,214,255,.2);
-  border-radius:999px;background:rgba(143,214,255,.05);
+  font-size:.82rem;font-weight:600;margin-bottom:18px;
+  padding:6px 14px;border:1px solid rgba(125,211,252,.25);
+  border-radius:999px;background:rgba(125,211,252,.06);
   animation:eyebrowPulse 3.4s ease-in-out infinite;
 }
 @keyframes eyebrowPulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(143,214,255,.18);}
-  50%{box-shadow:0 0 0 6px rgba(143,214,255,0);}
+  0%,100%{box-shadow:0 0 0 0 rgba(125,211,252,.22);}
+  50%{box-shadow:0 0 0 7px rgba(125,211,252,0);}
 }
-.eyebrow i{font-size:.75rem;}
-.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.05;margin-bottom:20px;letter-spacing:-.03em;}
-.hero-copy{color:var(--muted);font-size:1.08rem;max-width:500px;margin-bottom:28px;}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);line-height:1.04;margin-bottom:20px;letter-spacing:-.035em;}
+.hero-copy{color:var(--muted);font-size:1.08rem;max-width:520px;margin-bottom:30px;}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
 
+/* Hero Card with Frost Client Spotlight */
 .hero-card{
-  border:1px solid var(--line);border-radius:20px;padding:8px;
-  background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--line-2);border-radius:22px;padding:10px;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
   box-shadow:var(--shadow);position:relative;overflow:hidden;
+  backdrop-filter:blur(12px);
 }
 .hero-card-row{
-  display:flex;align-items:center;gap:13px;padding:16px;
-  border-bottom:1px solid var(--line);
-  transition:background .25s var(--ease), transform .25s var(--ease-out);
+  display:flex;align-items:center;gap:14px;padding:15px 16px;
+  border-radius:14px;margin-bottom:4px;text-decoration:none;
+  border:1px solid transparent;
+  transition:background .25s var(--ease), transform .25s var(--ease-out), border-color .25s var(--ease);
 }
-.hero-card-row:hover{background:rgba(255,255,255,.03);transform:translateX(3px);}
-.hero-card-row:last-child{border-bottom:none;}
+.hero-card-row:last-child{margin-bottom:0;}
+.hero-card-row:hover{background:rgba(255,255,255,.04);transform:translateX(4px);border-color:var(--line);}
+.hero-card-row.featured-row{
+  background:linear-gradient(120deg, rgba(125,211,252,.12), rgba(251,191,36,.07));
+  border:1px solid rgba(125,211,252,.32);
+  box-shadow:0 8px 24px -12px rgba(125,211,252,.35);
+}
+.hero-card-row.featured-row:hover{
+  background:linear-gradient(120deg, rgba(125,211,252,.18), rgba(251,191,36,.12));
+  border-color:rgba(125,211,252,.55);
+}
 .hero-card-icon{
-  flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;
-  border-radius:12px;background:rgba(143,214,255,.12);color:var(--ice);font-size:1rem;
+  flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;
+  border-radius:12px;background:rgba(125,211,252,.14);color:var(--ice);font-size:1.05rem;
   transition:transform .3s var(--ease-out);
 }
 .hero-card-row:hover .hero-card-icon{transform:scale(1.08) rotate(-4deg);}
-.hero-card-row:nth-child(2) .hero-card-icon{background:rgba(178,164,255,.12);color:var(--violet);}
-.hero-card-row:nth-child(3) .hero-card-icon{background:rgba(242,163,95,.12);color:var(--amber);}
-.hero-card-row:nth-child(4) .hero-card-icon{background:rgba(255,107,107,.12);color:#ff6b6b;}
-.hero-card h4{margin:0 0 2px;font-size:.95rem;font-weight:600;}
+.hero-card-row:nth-child(2) .hero-card-icon{background:rgba(167,139,250,.14);color:var(--violet);}
+.hero-card-row:nth-child(3) .hero-card-icon{background:rgba(52,211,153,.14);color:var(--emerald);}
+.hero-card-row:nth-child(4) .hero-card-icon{background:rgba(251,113,133,.14);color:var(--rose);}
+.hero-card-info{flex:1;min-width:0;}
+.hero-card-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;}
+.hero-card h4{margin:0;font-size:.98rem;font-weight:700;}
 .hero-card p{margin:0;color:var(--muted);font-size:.82rem;}
 
 /* ---------- Stat row ---------- */
 .stat-row{
   display:grid;grid-template-columns:repeat(3,1fr);
-  border:1px solid var(--line);border-radius:var(--radius);
-  margin-top:56px;background:rgba(255,255,255,.02);overflow:hidden;
+  border:1px solid var(--line-2);border-radius:var(--radius);
+  margin-top:56px;background:rgba(11,17,29,.65);backdrop-filter:blur(10px);overflow:hidden;
 }
 .stat-row > div{
-  padding:22px 16px;text-align:center;border-left:1px solid var(--line);
+  padding:24px 16px;text-align:center;border-left:1px solid var(--line);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:4px;transition:background .25s var(--ease);
 }
-.stat-row > div:hover{background:rgba(143,214,255,.04);}
+.stat-row > div:hover{background:rgba(125,211,252,.05);}
 .stat-row > div:first-child{border-left:none;}
 .stat-row strong{
-  display:block;font-family:"Space Grotesk",sans-serif;font-size:1.7rem;
-  letter-spacing:-.02em;line-height:1.1;
+  display:block;font-family:"Space Grotesk",sans-serif;font-size:1.85rem;
+  letter-spacing:-.02em;line-height:1.1;color:var(--text);
 }
-/* Bandeira PT — versão antiga simples */
 .stat-flag{
-  width:48px;height:32px;border-radius:4px;display:block;
-  box-shadow:0 2px 8px -2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08);
+  width:48px;height:32px;border-radius:5px;display:block;
+  box-shadow:0 4px 12px -2px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12);
   margin:4px 0 2px;
   transition:transform .3s var(--ease-out);
 }
 .stat-row > div:hover .stat-flag{transform:scale(1.08) rotate(-2deg);}
-.stat-row span{color:var(--muted);font-size:.82rem;}
+.stat-row span{color:var(--muted);font-size:.84rem;}
 
 /* ---------- Section headers ---------- */
-.section-head{max-width:620px;margin-bottom:44px;}
-.section-tag{
-  display:inline-flex;align-items:center;gap:9px;color:var(--ice);
-  font-size:.8rem;font-weight:600;margin-bottom:14px;text-transform:uppercase;
-  letter-spacing:.08em;
+.section-head{max-width:640px;margin-bottom:44px;}
+.section-head-flex{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-bottom:40px;
 }
-.section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;margin-bottom:14px;letter-spacing:-.03em;}
+.section-head-flex .section-head{margin-bottom:0;}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;color:var(--ice);
+  font-size:.78rem;font-weight:700;margin-bottom:12px;text-transform:uppercase;
+  letter-spacing:.09em;
+}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;margin-bottom:12px;letter-spacing:-.03em;}
 .section-head p{color:var(--muted);margin:0;font-size:1.02rem;}
 
 /* ---------- Preview grid (Home) ---------- */
@@ -331,28 +370,38 @@ section{padding:72px 0;position:relative;}
   display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
 }
 .preview-card{
-  display:block;text-decoration:none;color:inherit;
-  border:1px solid var(--line);border-radius:16px;padding:24px;
-  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-decoration:none;color:inherit;
+  border:1px solid var(--line);border-radius:18px;padding:24px;
+  background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   transition:border-color .3s var(--ease), transform .3s var(--ease-out), box-shadow .3s var(--ease);
-  position:relative;overflow:hidden;
 }
 .preview-card:hover{
-  border-color:rgba(143,214,255,.3);
-  box-shadow:0 20px 40px -20px rgba(0,0,0,.7);
+  border-color:rgba(125,211,252,.35);
+  box-shadow:0 22px 44px -20px rgba(0,0,0,.75);
 }
+.preview-card.most-popular{
+  border-color:rgba(251,191,36,.45);
+  background:linear-gradient(165deg,rgba(125,211,252,.09),rgba(251,191,36,.04) 60%, rgba(11,17,29,.9));
+  box-shadow:0 16px 40px -18px rgba(251,191,36,.28);
+}
+.preview-card.most-popular:hover{
+  border-color:rgba(251,191,36,.8);
+  box-shadow:0 24px 48px -18px rgba(251,191,36,.4);
+}
+.preview-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:18px;}
 .preview-card .preview-icon{
-  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
-  font-size:1.2rem;color:var(--ice);background:rgba(143,214,255,.1);
-  border:1px solid rgba(143,214,255,.18);margin-bottom:16px;
+  width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+  font-size:1.2rem;color:var(--ice);background:rgba(125,211,252,.12);
+  border:1px solid rgba(125,211,252,.22);
   transition:transform .35s var(--ease-out);
 }
-.preview-card:hover .preview-icon{transform:scale(1.1) rotate(-4deg);}
-.preview-card:nth-child(2) .preview-icon{color:var(--violet);background:rgba(178,164,255,.1);border-color:rgba(178,164,255,.18);}
-.preview-card:nth-child(3) .preview-icon{color:var(--amber);background:rgba(242,163,95,.1);border-color:rgba(242,163,95,.18);}
-.preview-card:nth-child(4) .preview-icon{color:#ff6b6b;background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.18);}
-.preview-card h3{font-size:1.1rem;margin:0 0 6px;}
-.preview-card p{color:var(--muted);font-size:.85rem;margin:0 0 14px;}
+.preview-card:hover .preview-icon{transform:scale(1.1) rotate(-5deg);}
+.preview-card:nth-child(2) .preview-icon{color:var(--violet);background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.22);}
+.preview-card:nth-child(3) .preview-icon{color:var(--emerald);background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.22);}
+.preview-card:nth-child(4) .preview-icon{color:var(--rose);background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.22);}
+.preview-card h3{font-size:1.15rem;margin:0 0 8px;}
+.preview-card p{color:var(--muted);font-size:.86rem;margin:0 0 18px;}
 .preview-card .preview-arrow{
   display:inline-flex;align-items:center;gap:6px;
   color:var(--ice);font-size:.85rem;font-weight:600;
@@ -360,170 +409,258 @@ section{padding:72px 0;position:relative;}
 }
 .preview-card:hover .preview-arrow{gap:10px;}
 
-/* ---------- Project cards completos ---------- */
-.projects-grid{display:flex;flex-direction:column;gap:20px;}
+/* ============================================
+   LIVE ACTIVITY & ANIMATION FEED (NEW)
+   ============================================ */
+.feed-wrapper{
+  border:1px solid var(--line-2);border-radius:22px;
+  background:linear-gradient(180deg, rgba(11,17,29,.85), rgba(7,11,19,.95));
+  padding:28px;box-shadow:var(--shadow);
+}
+.feed-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;padding-bottom:20px;margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+.live-indicator{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;
+  color:var(--emerald);background:rgba(52,211,153,.1);
+  border:1px solid rgba(52,211,153,.25);padding:6px 13px;border-radius:999px;
+}
+.live-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 0 0 rgba(52,211,153,.7);
+  animation:livePulse 1.8s infinite;
+}
+@keyframes livePulse{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.7);}
+  70%{box-shadow:0 0 0 8px rgba(52,211,153,0);}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0);}
+}
+.feed-filters{display:flex;gap:8px;flex-wrap:wrap;}
+.feed-filter-btn{
+  border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+  color:var(--muted);padding:7px 14px;border-radius:999px;
+  font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all .2s var(--ease);
+}
+.feed-filter-btn:hover{color:var(--text);border-color:rgba(125,211,252,.4);}
+.feed-filter-btn.active{
+  background:rgba(125,211,252,.16);color:var(--ice);
+  border-color:rgba(125,211,252,.45);
+}
+.feed-list{display:flex;flex-direction:column;gap:14px;}
+.feed-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+  padding:16px 18px;border-radius:15px;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);
+  transition:transform .28s var(--ease-out), border-color .25s var(--ease), background .25s var(--ease);
+  animation:feedSlideIn .45s var(--ease-out) both;
+}
+@keyframes feedSlideIn{
+  from{opacity:0;transform:translateX(-14px);}
+  to{opacity:1;transform:translateX(0);}
+}
+.feed-item:hover{
+  transform:translateX(6px);
+  border-color:rgba(125,211,252,.3);
+  background:rgba(255,255,255,.045);
+}
+.feed-icon{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  font-size:1rem;flex-shrink:0;
+}
+.feed-icon.release{background:rgba(125,211,252,.14);color:var(--ice);border:1px solid rgba(125,211,252,.25);}
+.feed-icon.community{background:rgba(167,139,250,.14);color:var(--violet);border:1px solid rgba(167,139,250,.25);}
+.feed-icon.security{background:rgba(251,113,133,.14);color:var(--rose);border:1px solid rgba(251,113,133,.25);}
+.feed-icon.update{background:rgba(52,211,153,.14);color:var(--emerald);border:1px solid rgba(52,211,153,.25);}
+.feed-content h4{margin:0 0 3px;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.feed-content p{margin:0;color:var(--muted);font-size:.86rem;}
+.feed-meta{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.feed-time{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--muted-2);}
+.feed-tag{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--muted);
+}
+
+/* ---------- Project cards (Projects Page) ---------- */
+.projects-grid{display:flex;flex-direction:column;gap:24px;}
 .project-card{
-  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
   background:var(--surface);
   transition:border-color .3s var(--ease), transform .3s var(--ease-out), box-shadow .3s var(--ease);
   position:relative;
 }
 .project-card:hover{
-  border-color:rgba(143,214,255,.28);
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.7);
+  border-color:rgba(125,211,252,.32);
+  box-shadow:0 26px 52px -24px rgba(0,0,0,.8);
 }
-.project-card::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(143,214,255,.6),transparent);
-  opacity:0;transition:opacity .35s var(--ease);
+.project-card.most-popular-card{
+  border:1px solid rgba(251,191,36,.48);
+  background:linear-gradient(155deg, rgba(16,26,44,.98), rgba(11,17,29,.98));
+  box-shadow:0 24px 55px -20px rgba(251,191,36,.22);
 }
-.project-card:hover::before{opacity:1;}
+.project-card.most-popular-card:hover{
+  border-color:rgba(251,191,36,.85);
+  box-shadow:0 28px 60px -18px rgba(251,191,36,.35);
+}
 .window-bar{
-  display:flex;align-items:center;gap:7px;padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;
   background:var(--surface-2);border-bottom:1px solid var(--line);
 }
-.window-bar .dot{width:9px;height:9px;border-radius:50%;}
+.window-dots{display:flex;align-items:center;gap:7px;}
+.window-bar .dot{width:10px;height:10px;border-radius:50%;}
 .dot.red{background:#ff6159;}.dot.yellow{background:#ffbd2e;}.dot.green{background:#28c940;}
 .window-path{
-  margin-left:8px;font-family:"Space Grotesk",monospace;font-size:.76rem;
+  margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:.76rem;
   color:var(--muted-2);letter-spacing:.02em;
 }
-.project-body{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:28px;}
+.project-body{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:30px;}
 .project-icon{
-  width:60px;height:60px;border-radius:16px;display:grid;place-items:center;
-  font-size:1.5rem;color:var(--ice);background:rgba(143,214,255,.1);
-  border:1px solid rgba(143,214,255,.18);flex-shrink:0;
+  width:64px;height:64px;border-radius:16px;display:grid;place-items:center;
+  font-size:1.6rem;color:var(--ice);background:rgba(125,211,252,.12);
+  border:1px solid rgba(125,211,252,.22);flex-shrink:0;
   transition:transform .35s var(--ease-out);
 }
-.project-card:hover .project-icon{transform:scale(1.06) rotate(-3deg);}
-.project-card:nth-child(even) .project-icon{
-  color:var(--violet);background:rgba(178,164,255,.1);border-color:rgba(178,164,255,.18);
-}
-.project-card:nth-child(3) .project-icon{
-  color:var(--amber);background:rgba(242,163,95,.1);border-color:rgba(242,163,95,.18);
-}
-.project-card:nth-child(4) .project-icon{
-  color:#ff6b6b;background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.18);
-}
+.project-card:hover .project-icon{transform:scale(1.07) rotate(-4deg);}
+.project-card:nth-child(2) .project-icon{color:var(--violet);background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.22);}
+.project-card:nth-child(3) .project-icon{color:var(--emerald);background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.22);}
+.project-card:nth-child(4) .project-icon{color:var(--rose);background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.22);}
+.project-header-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px;}
+.project-header-line h3{font-size:1.6rem;margin:0;}
 .project-label{
-  display:inline-block;color:var(--muted-2);font-size:.74rem;font-weight:600;
+  display:inline-block;color:var(--muted-2);font-size:.74rem;font-weight:700;
   text-transform:uppercase;letter-spacing:.08em;
 }
-.project-body h3{font-size:1.55rem;margin:6px 0 10px;}
-.project-body > div > p{color:var(--muted);max-width:620px;margin-bottom:18px;font-size:.96rem;}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.project-body > div > p{color:var(--muted);max-width:660px;margin-bottom:18px;font-size:.96rem;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
 .tag{
   padding:5px 12px;border:1px solid var(--line-2);border-radius:999px;
-  color:#aab6c9;font-size:.76rem;font-weight:500;background:rgba(255,255,255,.02);
+  color:#b6c2d6;font-size:.76rem;font-weight:500;background:rgba(255,255,255,.025);
   transition:border-color .2s var(--ease), color .2s var(--ease);
 }
-.project-card:hover .tag{border-color:rgba(143,214,255,.25);color:#c8d3e3;}
+.project-card:hover .tag{border-color:rgba(125,211,252,.3);color:#e2e8f0;}
 .project-links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;}
 .text-link{
   display:inline-flex;align-items:center;gap:7px;color:var(--ice);
-  text-decoration:none;font-weight:600;font-size:.9rem;
+  text-decoration:none;font-weight:600;font-size:.92rem;
   transition:color .2s var(--ease), gap .2s var(--ease-out);
 }
 .text-link:hover{color:var(--frost);gap:10px;}
 .text-link.subtle{color:#a7b3c6;font-weight:500;}
 .text-link.subtle:hover{color:var(--text);}
 
+/* ---------- Ecosystem / Stack Strip (Home) ---------- */
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.eco-card{
+  padding:24px;border-radius:18px;border:1px solid var(--line);
+  background:rgba(11,17,29,.6);backdrop-filter:blur(8px);
+  transition:border-color .25s var(--ease), transform .25s var(--ease-out);
+}
+.eco-card:hover{border-color:rgba(125,211,252,.3);transform:translateY(-4px);}
+.eco-card i{font-size:1.35rem;color:var(--ice);margin-bottom:14px;display:block;}
+.eco-card:nth-child(2) i{color:var(--violet);}
+.eco-card:nth-child(3) i{color:var(--amber);}
+.eco-card h3{font-size:1.08rem;margin-bottom:6px;}
+.eco-card p{color:var(--muted);font-size:.88rem;margin:0;}
+
 /* ---------- Values ---------- */
 .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .value-card{
-  padding:28px;border:1px solid var(--line);border-radius:16px;
-  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  padding:30px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   transition:border-color .3s var(--ease), transform .3s var(--ease-out);
 }
-.value-card:hover{border-color:rgba(143,214,255,.22);}
+.value-card:hover{border-color:rgba(125,211,252,.28);}
 .value-icon{
-  width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
-  font-size:1.15rem;color:var(--ice);background:rgba(143,214,255,.1);
-  border:1px solid rgba(143,214,255,.18);margin-bottom:18px;
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.2rem;color:var(--ice);background:rgba(125,211,252,.12);
+  border:1px solid rgba(125,211,252,.22);margin-bottom:18px;
   transition:transform .35s var(--ease-out);
 }
 .value-card:hover .value-icon{transform:scale(1.1) rotate(-6deg);}
-.value-card:nth-child(2) .value-icon{color:var(--violet);background:rgba(178,164,255,.1);border-color:rgba(178,164,255,.18);}
-.value-card:nth-child(3) .value-icon{color:var(--amber);background:rgba(242,163,95,.1);border-color:rgba(242,163,95,.18);}
-.value-card h3{font-size:1.12rem;margin-bottom:8px;}
-.value-card p{color:var(--muted);font-size:.92rem;margin:0;}
+.value-card:nth-child(2) .value-icon{color:var(--violet);background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.22);}
+.value-card:nth-child(3) .value-icon{color:var(--amber);background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.22);}
+.value-card h3{font-size:1.15rem;margin-bottom:8px;}
+.value-card p{color:var(--muted);font-size:.93rem;margin:0;}
 
 /* ---------- About ---------- */
-.about-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start;}
-.about-copy h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:18px;line-height:1.1;}
-.about-copy p{color:var(--muted);margin-bottom:14px;font-size:1rem;}
-.skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.about-grid{display:grid;grid-template-columns:1fr 310px;gap:48px;align-items:start;}
+.about-copy p{color:var(--muted);margin-bottom:16px;font-size:1.02rem;}
+.skill-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;}
 .skill-list span{
-  padding:6px 13px;border-radius:9px;background:rgba(255,255,255,.04);
-  border:1px solid var(--line);color:#c0cad9;font-size:.82rem;font-weight:500;
+  padding:7px 14px;border-radius:10px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line-2);color:#cbd5e1;font-size:.84rem;font-weight:600;
+  font-family:"JetBrains Mono",monospace;
   transition:border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease-out);
   display:inline-block;
 }
-.skill-list span:hover{border-color:rgba(143,214,255,.35);color:var(--frost);transform:translateY(-2px);}
+.skill-list span:hover{border-color:var(--ice);color:var(--frost);transform:translateY(-2px);}
 .profile-card{
-  position:relative;overflow:hidden;text-align:center;padding:34px 20px 28px;
-  border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  position:relative;overflow:hidden;text-align:center;padding:36px 22px 30px;
+  border:1px solid var(--line-2);border-radius:20px;background:var(--surface);
   box-shadow:var(--shadow);
 }
 .profile-card::before{
   content:"";position:absolute;top:0;left:0;right:0;height:5px;
-  background:linear-gradient(90deg,var(--ice),var(--violet));
+  background:linear-gradient(90deg,var(--ice),var(--violet),var(--amber));
 }
 .profile-symbol{
-  width:88px;height:88px;margin:0 auto 16px;display:grid;place-items:center;
-  border-radius:24px;font-size:2.2rem;color:var(--frost);
-  background:linear-gradient(150deg,#1d3a5a,#241e3a);
-  border:1px solid rgba(255,255,255,.1);
+  width:92px;height:92px;margin:0 auto 16px;display:grid;place-items:center;
+  border-radius:24px;font-size:2.3rem;color:var(--frost);
+  background:linear-gradient(150deg,#0369a1,#312e81);
+  border:1px solid rgba(255,255,255,.15);
   transition:transform .4s var(--ease-out);
 }
-.profile-card:hover .profile-symbol{transform:scale(1.05) rotate(3deg);}
-.profile-card h3{margin:0 0 2px;font-size:1.08rem;}
-.profile-card p{color:var(--muted);margin:0;font-size:.86rem;}
+.profile-card:hover .profile-symbol{transform:scale(1.06) rotate(4deg);}
+.profile-card h3{margin:0 0 4px;font-size:1.15rem;}
+.profile-card p{color:var(--muted);margin:0;font-size:.88rem;}
 
 /* ---------- FAQ ---------- */
-.faq-grid{display:flex;flex-direction:column;gap:10px;counter-reset:faq;}
+.faq-grid{display:flex;flex-direction:column;gap:12px;counter-reset:faq;}
 details{
   position:relative;counter-increment:faq;border:1px solid var(--line);
-  border-radius:13px;background:var(--surface);padding:18px 20px 18px 60px;
+  border-radius:14px;background:var(--surface);padding:20px 22px 20px 62px;
   transition:border-color .25s var(--ease), background .25s var(--ease);
 }
 details:hover{border-color:var(--line-2);}
 details::before{
-  content:"0" counter(faq);position:absolute;left:20px;top:19px;
-  font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.82rem;color:var(--ice);
+  content:"0" counter(faq);position:absolute;left:22px;top:21px;
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.84rem;color:var(--ice);
 }
-details[open]{border-color:rgba(143,214,255,.3);background:var(--surface-2);}
+details[open]{border-color:rgba(125,211,252,.35);background:var(--surface-2);}
 summary{
   cursor:pointer;font-weight:600;list-style:none;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  font-size:.98rem;
+  font-size:1rem;
 }
 summary::-webkit-details-marker{display:none;}
-summary::after{content:"+";color:var(--ice);font-size:1.3rem;font-weight:400;transition:transform .25s var(--ease-out);}
+summary::after{content:"+";color:var(--ice);font-size:1.35rem;font-weight:400;transition:transform .25s var(--ease-out);}
 details[open] summary::after{content:"−";}
-details p{color:var(--muted);margin:14px 0 0;font-size:.92rem;animation:faqIn .35s var(--ease-out);}
+details p{color:var(--muted);margin:14px 0 0;font-size:.94rem;animation:faqIn .35s var(--ease-out);}
 @keyframes faqIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
 
 /* ---------- Support + Contact ---------- */
 .support-strip{
   display:flex;align-items:center;justify-content:space-between;gap:24px;
-  padding:32px 34px;border:1px dashed rgba(242,163,95,.4);
+  padding:32px 34px;border:1px dashed rgba(251,191,36,.45);
   border-radius:var(--radius);
-  background:linear-gradient(120deg,rgba(242,163,95,.12),rgba(242,163,95,.03));
-  margin-bottom:40px;
+  background:linear-gradient(120deg,rgba(251,191,36,.12),rgba(251,191,36,.03));
+  margin-bottom:36px;
 }
 .support-strip h2{font-size:1.35rem;margin-bottom:6px;}
-.support-strip p{color:var(--muted);margin:0;max-width:480px;font-size:.94rem;}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.support-strip p{color:var(--muted);margin:0;max-width:500px;font-size:.94rem;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 .contact-box{
-  padding:28px;border:1px solid var(--line);border-left:3px solid var(--ice);
+  padding:30px;border:1px solid var(--line);border-left:3px solid var(--ice);
   border-radius:var(--radius);background:var(--surface);
   transition:border-color .25s var(--ease), transform .25s var(--ease-out);
 }
 .contact-box:hover{transform:translateY(-4px);border-color:var(--line-2);}
 .contact-box:nth-child(2){border-left-color:var(--violet);}
-.contact-box h3{font-size:1.18rem;margin-bottom:10px;}
-.contact-box p{color:var(--muted);margin-bottom:18px;font-size:.93rem;}
+.contact-box h3{font-size:1.2rem;margin-bottom:10px;}
+.contact-box p{color:var(--muted);margin-bottom:18px;font-size:.94rem;}
 .contact-email{
   display:inline-flex;gap:9px;align-items:center;color:var(--ice);
   font-weight:600;text-decoration:none;overflow-wrap:anywhere;
@@ -534,20 +671,17 @@ details p{color:var(--muted);margin:14px 0 0;font-size:.92rem;animation:faqIn .3
 
 /* ---------- Footer ---------- */
 footer{
-  border-top:1px solid var(--line);padding:32px 0;margin-top:40px;
-  background:rgba(10,15,23,.5);
+  border-top:1px solid var(--line);padding:34px 0;margin-top:44px;
+  background:rgba(5,8,15,.75);
 }
 .footer-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-.footer-copy{color:var(--muted-2);font-size:.84rem;margin:0;}
+.footer-copy{color:var(--muted-2);font-size:.85rem;margin:0;}
 .footer-links{display:flex;gap:22px;flex-wrap:wrap;}
 .footer-links a{
-  color:#9ba8bd;text-decoration:none;font-size:.86rem;
+  color:#9ba8bd;text-decoration:none;font-size:.88rem;
   padding:4px 0;transition:color .2s var(--ease);
 }
 .footer-links a:hover{color:var(--text);}
-
-/* ---------- Perf ---------- */
-section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -560,15 +694,15 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
 @media (max-width:1000px){
   .nav-links{display:none;}
   .menu-button{display:grid;}
-  .hero-grid,.about-grid,.values-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero-grid,.about-grid,.values-grid,.contact-grid,.eco-grid{grid-template-columns:1fr;}
   .preview-grid{grid-template-columns:repeat(2,1fr);}
-  .hero-card{max-width:480px;}
+  .hero-card{max-width:520px;}
   .profile-card{max-width:320px;margin-inline:auto;}
 }
-@media (max-width:620px){
-  .container{width:min(1140px, calc(100% - 32px));}
+@media (max-width:650px){
+  .container{width:min(1160px, calc(100% - 32px));}
   section{padding:52px 0;}
-  .hero{padding-top:calc(var(--nav-h) + 44px);}
+  .hero{padding-top:calc(var(--nav-h) + 40px);}
   .page-header{padding-top:calc(var(--nav-h) + 36px);}
   .stat-row{grid-template-columns:1fr;}
   .stat-row > div{border-left:none;border-top:1px solid var(--line);}
@@ -576,13 +710,15 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
   .project-body{grid-template-columns:1fr;gap:16px;padding:22px;}
   .support-strip{flex-direction:column;align-items:flex-start;padding:26px 22px;}
   .hero-actions .btn{flex:1 1 auto;}
-  .stat-flag{width:56px;height:38px;}
-  .back-to-top{right:14px;bottom:14px;}
   .preview-grid{grid-template-columns:1fr;}
+  .feed-item{grid-template-columns:auto 1fr;gap:12px;}
+  .feed-meta{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;}
 }
 </style>
 </head>
 <body>
+<div class="ambient-bg"></div>
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
 <div class="scroll-progress" id="scrollProgress"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 
@@ -638,7 +774,7 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
 <main>
 
   <!-- ============================================
-       PÁGINA: HOME (essencial)
+       PÁGINA: HOME
        ============================================ -->
   <div class="page active" id="page-home">
     <section class="hero container">
@@ -652,30 +788,38 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
             <a class="btn btn-outline" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i><span id="heroDiscord">Join the community</span></a>
           </div>
         </div>
-        <div class="hero-card reveal" aria-label="Featured FTCloud projects">
-          <div class="hero-card-row">
+
+        <div class="hero-card reveal spotlight-card" aria-label="Featured FTCloud projects">
+          <a href="#projects" class="hero-card-row featured-row">
             <div class="hero-card-icon"><i class="fa-solid fa-cubes"></i></div>
-            <div><h4 id="panelFeatureTitle">Frost Client</h4><p id="panelFeatureDesc">Minecraft client & launcher</p></div>
-          </div>
-          <div class="hero-card-row">
+            <div class="hero-card-info">
+              <div class="hero-card-title-wrap">
+                <h4 id="panelFeatureTitle">Frost Client</h4>
+                <span class="popular-badge"><i class="fa-solid fa-fire"></i><span class="txt-popular">Most Popular</span></span>
+              </div>
+              <p id="panelFeatureDesc">Minecraft client & launcher</p>
+            </div>
+            <i class="fa-solid fa-chevron-right muted" style="font-size:.8rem;"></i>
+          </a>
+          <a href="#projects" class="hero-card-row">
             <div class="hero-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div><h4 id="panelMini1Title">Private Browser</h4><p id="panelMini1Desc">Privacy-focused browsing</p></div>
-          </div>
-          <div class="hero-card-row">
-            <div class="hero-card-icon"><i class="fa-brands fa-github"></i></div>
-            <div><h4 id="panelMini2Title">Open development</h4><p id="panelMini2Desc">Explore and contribute</p></div>
-          </div>
-          <div class="hero-card-row">
+            <div class="hero-card-info"><h4 id="panelMini1Title">Private Browser</h4><p id="panelMini1Desc">Privacy-focused browsing</p></div>
+          </a>
+          <a href="#projects" class="hero-card-row">
+            <div class="hero-card-icon"><i class="fa-brands fa-windows"></i></div>
+            <div class="hero-card-info"><h4 id="panelMini2Title">Windows Optimizer</h4><p id="panelMini2Desc">Clean & tune Windows performance</p></div>
+          </a>
+          <a href="#projects" class="hero-card-row">
             <div class="hero-card-icon"><i class="fa-solid fa-virus-slash"></i></div>
-            <div><h4 id="panelMini3Title">FC Shield Antivirus</h4><p id="panelMini3Desc">Open-source protection for Windows</p></div>
-          </div>
+            <div class="hero-card-info"><h4 id="panelMini3Title">FC Shield Antivirus</h4><p id="panelMini3Desc">Open-source protection for Windows</p></div>
+          </a>
         </div>
       </div>
-      <div class="stat-row">
-        <div class="reveal"><strong>4+</strong><span id="statProjects">Active projects</span></div>
-        <div class="reveal"><strong>100%</strong><span id="statOpen">Open source</span></div>
+
+      <div class="stat-row stagger">
+        <div class="reveal"><strong class="counter" data-target="4" data-suffix="+">0</strong><span id="statProjects">Active projects</span></div>
+        <div class="reveal"><strong class="counter" data-target="100" data-suffix="%">0</strong><span id="statOpen">Open source</span></div>
         <div class="reveal">
-          <!-- Bandeira PT — versão antiga -->
           <svg class="stat-flag" viewBox="0 0 60 40" role="img" aria-label="Portugal">
             <rect width="60" height="40" fill="#da020e"/>
             <rect x="24" width="36" height="40" fill="#00853f"/>
@@ -696,31 +840,97 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
         <h2 id="homeProjectsTitle">A quick look at what we build.</h2>
         <p id="homeProjCopy">Four active projects across gaming, privacy, security and utilities.</p>
       </div>
-      <div class="preview-grid">
-        <a href="#projects" class="preview-card reveal">
-          <div class="preview-icon"><i class="fa-solid fa-cube"></i></div>
-          <h3>Frost Client</h3>
-          <p id="prevFrost">Minecraft client & launcher for a smoother experience.</p>
+      <div class="preview-grid stagger">
+        <a href="#projects" class="preview-card most-popular spotlight-card reveal">
+          <div>
+            <div class="preview-top">
+              <div class="preview-icon"><i class="fa-solid fa-cube"></i></div>
+              <span class="popular-badge"><i class="fa-solid fa-fire"></i><span class="txt-popular">Most Popular</span></span>
+            </div>
+            <h3>Frost Client</h3>
+            <p id="prevFrost">Minecraft client & launcher for a smoother experience.</p>
+          </div>
           <span class="preview-arrow"><span id="prevView">View details</span> <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="#projects" class="preview-card reveal">
-          <div class="preview-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <h3>Private Browser</h3>
-          <p id="prevBrowser">Privacy-focused browser with built-in ad blocking.</p>
+        <a href="#projects" class="preview-card spotlight-card reveal">
+          <div>
+            <div class="preview-top">
+              <div class="preview-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            </div>
+            <h3>Private Browser</h3>
+            <p id="prevBrowser">Privacy-focused browser with built-in ad blocking.</p>
+          </div>
           <span class="preview-arrow"><span id="prevView2">View details</span> <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="#projects" class="preview-card reveal">
-          <div class="preview-icon"><i class="fa-brands fa-windows"></i></div>
-          <h3>Windows Optimizer</h3>
-          <p id="prevOptimizer">Open-source tool to tune and clean up Windows.</p>
+        <a href="#projects" class="preview-card spotlight-card reveal">
+          <div>
+            <div class="preview-top">
+              <div class="preview-icon"><i class="fa-brands fa-windows"></i></div>
+            </div>
+            <h3>Windows Optimizer</h3>
+            <p id="prevOptimizer">Open-source tool to tune and clean up Windows.</p>
+          </div>
           <span class="preview-arrow"><span id="prevView3">View details</span> <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="#projects" class="preview-card reveal">
-          <div class="preview-icon"><i class="fa-solid fa-virus-slash"></i></div>
-          <h3>FC Shield Antivirus</h3>
-          <p id="prevFcShield">Open-source antivirus companion with threat intelligence.</p>
+        <a href="#projects" class="preview-card spotlight-card reveal">
+          <div>
+            <div class="preview-top">
+              <div class="preview-icon"><i class="fa-solid fa-virus-slash"></i></div>
+            </div>
+            <h3>FC Shield Antivirus</h3>
+            <p id="prevFcShield">Open-source antivirus companion with threat intelligence.</p>
+          </div>
           <span class="preview-arrow"><span id="prevView4">View details</span> <i class="fa-solid fa-arrow-right"></i></span>
         </a>
+      </div>
+    </section>
+
+    <!-- Live Activity & Animation Feed -->
+    <section class="container" aria-labelledby="feedSectionTitle">
+      <div class="section-head-flex reveal">
+        <div class="section-head">
+          <span class="section-tag"><i class="fa-solid fa-bolt"></i><span id="feedEyebrow">Activity Feed</span></span>
+          <h2 id="feedSectionTitle">Latest releases & live updates.</h2>
+          <p id="feedCopy">Follow real-time milestones, releases, and community highlights across FTCloud.</p>
+        </div>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span id="liveBadgeText">LIVE FEED · 2026</span>
+        </div>
+      </div>
+
+      <div class="feed-wrapper reveal">
+        <div class="feed-toolbar">
+          <div class="feed-filters" role="group" aria-label="Filter feed">
+            <button type="button" class="feed-filter-btn active" data-filter="all" id="filterAll">All updates</button>
+            <button type="button" class="feed-filter-btn" data-filter="release" id="filterRelease">Releases</button>
+            <button type="button" class="feed-filter-btn" data-filter="community" id="filterCommunity">Community</button>
+            <button type="button" class="feed-filter-btn" data-filter="security" id="filterSecurity">Security</button>
+          </div>
+          <span class="muted" style="font-size:.82rem;" id="feedHint">Interactive timeline</span>
+        </div>
+        <div class="feed-list" id="feedList"></div>
+      </div>
+    </section>
+
+    <!-- Ecosystem Highlights -->
+    <section class="container" style="padding-top:20px;">
+      <div class="eco-grid stagger">
+        <div class="eco-card spotlight-card reveal">
+          <i class="fa-solid fa-feather-pointed"></i>
+          <h3 id="eco1Title">Zero Bloatware</h3>
+          <p id="eco1Desc">Lightweight software engineered for speed, low memory footprint, and zero intrusive ads.</p>
+        </div>
+        <div class="eco-card spotlight-card reveal">
+          <i class="fa-brands fa-github"></i>
+          <h3 id="eco2Title">Transparent Code</h3>
+          <p id="eco2Desc">Inspect repositories, verify security hashes, and contribute directly on GitHub.</p>
+        </div>
+        <div class="eco-card spotlight-card reveal">
+          <i class="fa-brands fa-discord"></i>
+          <h3 id="eco3Title">Active Community</h3>
+          <p id="eco3Desc">Direct support, beta testing, and feature voting with hundreds of members on Discord.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -735,16 +945,22 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
       <p id="projCopy">Discover the software we're working on. Visit a project to learn more, use it, or explore its source.</p>
     </header>
     <section class="container" style="padding-top:0;">
-      <div class="projects-grid">
-        <article class="project-card reveal">
-          <div class="window-bar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">frost-client</span></div>
+      <div class="projects-grid stagger">
+        <!-- Frost Client (Most Popular) -->
+        <article class="project-card most-popular-card spotlight-card reveal">
+          <div class="window-bar" aria-hidden="true">
+            <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">frost-client</span></div>
+            <span class="popular-badge"><i class="fa-solid fa-fire"></i><span class="txt-popular">Most Popular</span></span>
+          </div>
           <div class="project-body">
             <div class="project-icon"><i class="fa-solid fa-cube"></i></div>
             <div>
               <span class="project-label" id="frostLabel">Gaming · Community</span>
-              <h3 id="frostTitle">Frost Client</h3>
-              <p id="frostDesc">A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.</p>
-              <div class="tags"><span class="tag" id="frostTag1">Minecraft</span><span class="tag" id="frostTag2">Launcher</span><span class="tag" id="frostTag3">Community</span></div>
+              <div class="project-header-line">
+                <h3 id="frostTitle">Frost Client</h3>
+              </div>
+              <p id="frostDesc">A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is FTCloud's flagship and most popular community project.</p>
+              <div class="tags"><span class="tag" id="frostTag1">Minecraft</span><span class="tag" id="frostTag2">Launcher</span><span class="tag" id="frostTag3">Community</span><span class="tag" id="frostTag4">FPS Boost</span></div>
               <div class="project-links">
                 <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer"><span id="frostVisit">Visit Frost Client</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 <a class="text-link subtle" href="https://github.com/joafine-sudo/frostapp" target="_blank" rel="noopener noreferrer"><span id="frostSource">Source code</span><i class="fa-brands fa-github"></i></a>
@@ -754,13 +970,17 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
             </div>
           </div>
         </article>
-        <article class="project-card reveal">
-          <div class="window-bar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">private-browser</span></div>
+
+        <!-- Private Browser -->
+        <article class="project-card spotlight-card reveal">
+          <div class="window-bar" aria-hidden="true">
+            <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">private-browser</span></div>
+          </div>
           <div class="project-body">
             <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <div>
               <span class="project-label" id="browserLabel">Privacy · Web</span>
-              <h3 id="browserTitle">Private Browser</h3>
+              <div class="project-header-line"><h3 id="browserTitle">Private Browser</h3></div>
               <p id="browserDesc">A privacy-minded browser project with built-in ad blocking. The project aims to make everyday browsing cleaner and give users more control over their web experience.</p>
               <div class="tags"><span class="tag" id="browserTag1">Privacy</span><span class="tag" id="browserTag2">Ad blocking</span><span class="tag" id="browserTag3">Browser</span></div>
               <div class="project-links">
@@ -771,13 +991,17 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
             </div>
           </div>
         </article>
-        <article class="project-card reveal">
-          <div class="window-bar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">windows-optimizer</span></div>
+
+        <!-- Windows Optimizer -->
+        <article class="project-card spotlight-card reveal">
+          <div class="window-bar" aria-hidden="true">
+            <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">windows-optimizer</span></div>
+          </div>
           <div class="project-body">
             <div class="project-icon"><i class="fa-brands fa-windows"></i></div>
             <div>
               <span class="project-label" id="optimizerLabel">Utilities · Open source</span>
-              <h3 id="optimizerTitle">Windows Optimizer</h3>
+              <div class="project-header-line"><h3 id="optimizerTitle">Windows Optimizer</h3></div>
               <p id="optimizerDesc">An open-source tool for optimizing Windows — helping you clean up your system, tweak performance settings, and get more out of your PC. Fully open source and built to be transparent and easy to use.</p>
               <div class="tags"><span class="tag" id="optimizerTag1">Windows</span><span class="tag" id="optimizerTag2">Performance</span><span class="tag" id="optimizerTag3">Open source</span></div>
               <div class="project-links">
@@ -788,13 +1012,17 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
             </div>
           </div>
         </article>
-        <article class="project-card reveal">
-          <div class="window-bar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">fc-shield</span></div>
+
+        <!-- FC Shield Antivirus -->
+        <article class="project-card spotlight-card reveal">
+          <div class="window-bar" aria-hidden="true">
+            <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-path">fc-shield</span></div>
+          </div>
           <div class="project-body">
             <div class="project-icon"><i class="fa-solid fa-virus-slash"></i></div>
             <div>
               <span class="project-label" id="fcShieldLabel">Security · Open source</span>
-              <h3 id="fcShieldTitle">FC Shield Antivirus</h3>
+              <div class="project-header-line"><h3 id="fcShieldTitle">FC Shield Antivirus</h3></div>
               <p id="fcShieldDesc">One of the best free and open-source companion security tools for Windows. Built in C# / WPF (.NET 8) by FTCloud Company, FC Shield cross-checks files and URLs against leading threat-intelligence feeds — without ever uploading your files.</p>
               <div class="tags"><span class="tag" id="fcShieldTag1">Security</span><span class="tag" id="fcShieldTag2">Antivirus</span><span class="tag" id="fcShieldTag3">Open source</span><span class="tag" id="fcShieldTag4">C# / WPF</span></div>
               <div class="project-links">
@@ -818,18 +1046,18 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
       <p id="valuesCopy">We want technology to be useful, understandable, and shaped by the people who use it.</p>
     </header>
     <section class="container" style="padding-top:0;">
-      <div class="values-grid">
-        <article class="value-card reveal">
+      <div class="values-grid stagger">
+        <article class="value-card spotlight-card reveal">
           <div class="value-icon"><i class="fa-solid fa-code-branch"></i></div>
           <h3 id="value1Title">Open development</h3>
           <p id="value1Desc">We share project code where available and welcome feedback, ideas, and contributions.</p>
         </article>
-        <article class="value-card reveal">
+        <article class="value-card spotlight-card reveal">
           <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
           <h3 id="value2Title">Privacy-minded</h3>
           <p id="value2Desc">We value tools that respect users and help them stay in control of their experience.</p>
         </article>
-        <article class="value-card reveal">
+        <article class="value-card spotlight-card reveal">
           <div class="value-icon"><i class="fa-solid fa-people-group"></i></div>
           <h3 id="value3Title">Community first</h3>
           <p id="value3Desc">We listen to the community and use feedback to guide improvements and priorities.</p>
@@ -856,7 +1084,7 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
         <aside class="profile-card reveal">
           <div class="profile-symbol"><i class="fa-solid fa-user-astronaut"></i></div>
           <h3>Joaquim Ribeiro</h3>
-          <p id="profileRole">Founder &amp; Developer</p>
+          <p id="profileRole">Founder & Developer</p>
         </aside>
       </div>
     </section>
@@ -872,7 +1100,7 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
       <p id="faqCopy">A few helpful details about FTCloud and our projects.</p>
     </header>
     <section class="container" style="padding-top:0;">
-      <div class="faq-grid">
+      <div class="faq-grid stagger">
         <details class="reveal"><summary id="faq1Q">Are FTCloud projects open source?</summary><p id="faq1A">FTCloud develops open-source projects. Check each project's repository or release page for its source code, license, and project-specific details.</p></details>
         <details class="reveal"><summary id="faq2Q">Where can I get Frost Client?</summary><p id="faq2A">Visit the official Frost Client website at <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a> for project information and access.</p></details>
         <details class="reveal"><summary id="faq3Q">How can I report a problem or suggest an idea?</summary><p id="faq3A">You can contact the team using the official email below or join the Discord community to discuss the projects.</p></details>
@@ -898,13 +1126,13 @@ section{content-visibility:auto;contain-intrinsic-size:1px 600px;}
         </div>
         <a class="btn btn-amber" href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-paypal"></i><span id="supportBtn">Support on PayPal</span></a>
       </div>
-      <div class="contact-grid">
-        <div class="contact-box reveal">
+      <div class="contact-grid stagger">
+        <div class="contact-box spotlight-card reveal">
           <h3 id="contactInfoTitle">Official contact</h3>
           <p id="contactInfoCopy">For business inquiries and general contact, use our official email address:</p>
           <a class="contact-email" href="mailto:joafine@frostclient.org"><i class="fa-solid fa-envelope"></i>joafine@frostclient.org</a>
         </div>
-        <div class="contact-box reveal">
+        <div class="contact-box spotlight-card reveal">
           <h3 id="contactMainTitle">Join the community</h3>
           <p id="contactMainCopy">Connect with other users, follow project updates, and share your feedback.</p>
           <div class="contact-actions">
@@ -975,6 +1203,7 @@ function showPage(name, opts){
   }
 
   observeReveals();
+  if(name === "home") animateCounters();
 }
 
 function getHash(){
@@ -1005,6 +1234,120 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 });
 
+/* ================= FEED DATA & RENDER ================= */
+const feedData = {
+  en: [
+    {
+      type: "release",
+      icon: "fa-cube",
+      title: "Frost Client Launcher & macOS Installer",
+      badge: "Most Popular",
+      desc: "Improved launcher performance, faster startup times, and native cross-platform support.",
+      time: "Recent · v2.4",
+      tag: "Release"
+    },
+    {
+      type: "community",
+      icon: "fa-users",
+      title: "700+ Members on Frost Client Discord",
+      badge: "",
+      desc: "Our community continues to grow across Europe and Brazil with active testing and feedback.",
+      time: "Milestone",
+      tag: "Community"
+    },
+    {
+      type: "security",
+      icon: "fa-virus-slash",
+      title: "FC Shield Antivirus (.NET 8 / WPF)",
+      badge: "",
+      desc: "Added local SHA-256 verification against VirusTotal, MalwareBazaar, YARAify, and URLhaus.",
+      time: "Security Update",
+      tag: "Security"
+    },
+    {
+      type: "release",
+      icon: "fa-shield-halved",
+      title: "Private Browser & Windows Optimizer",
+      badge: "",
+      desc: "Cleaner ad-blocking rules and lightweight system tweaks published open-source on GitHub.",
+      time: "Open Source",
+      tag: "Release"
+    }
+  ],
+  pt: [
+    {
+      type: "release",
+      icon: "fa-cube",
+      title: "Frost Client Launcher e Instalador macOS",
+      badge: "Mais Popular",
+      desc: "Melhor desempenho do launcher, arranque mais rápido e suporte nativo multiplataforma.",
+      time: "Recente · v2.4",
+      tag: "Lançamento"
+    },
+    {
+      type: "community",
+      icon: "fa-users",
+      title: "+700 Membros no Discord do Frost Client",
+      badge: "",
+      desc: "A nossa comunidade continua a crescer na Europa e no Brasil com testes ativos e feedback.",
+      time: "Marco",
+      tag: "Comunidade"
+    },
+    {
+      type: "security",
+      icon: "fa-virus-slash",
+      title: "FC Shield Antivirus (.NET 8 / WPF)",
+      badge: "",
+      desc: "Verificação local de hashes SHA-256 com VirusTotal, MalwareBazaar, YARAify e URLhaus.",
+      time: "Segurança",
+      tag: "Segurança"
+    },
+    {
+      type: "release",
+      icon: "fa-shield-halved",
+      title: "Private Browser e Windows Optimizer",
+      badge: "",
+      desc: "Novas regras de bloqueio de anúncios e otimizações leves publicadas em open-source no GitHub.",
+      time: "Open Source",
+      tag: "Lançamento"
+    }
+  ]
+};
+
+let currentFilter = "all";
+let currentLang = "en";
+
+function renderFeed(){
+  const list = document.getElementById("feedList");
+  if(!list) return;
+  const items = feedData[currentLang].filter(item => currentFilter === "all" || item.type === currentFilter);
+  list.innerHTML = items.map((item, idx) => `
+    <div class="feed-item" style="animation-delay:${idx * 0.07}s">
+      <div class="feed-icon ${item.type}"><i class="fa-solid ${item.icon}"></i></div>
+      <div class="feed-content">
+        <h4>
+          <span>${item.title}</span>
+          ${item.badge ? `<span class="popular-badge"><i class="fa-solid fa-fire"></i>${item.badge}</span>` : ""}
+        </h4>
+        <p>${item.desc}</p>
+      </div>
+      <div class="feed-meta">
+        <span class="feed-tag">${item.tag}</span>
+        <span class="feed-time">${item.time}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".feed-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".feed-filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    renderFeed();
+  });
+});
+
 /* ================= i18n ================= */
 const dict = {
   en:{
@@ -1016,7 +1359,7 @@ const dict = {
     statProjects:"Active projects",statOpen:"Open source",statBase:"Made in Portugal",
     panelFeatureTitle:"Frost Client",panelFeatureDesc:"Minecraft client & launcher",
     panelMini1Title:"Private Browser",panelMini1Desc:"Privacy-focused browsing",
-    panelMini2Title:"Open development",panelMini2Desc:"Explore and contribute",
+    panelMini2Title:"Windows Optimizer",panelMini2Desc:"Clean & tune Windows performance",
     panelMini3Title:"FC Shield Antivirus",panelMini3Desc:"Open-source protection for Windows",
     homeProjEyebrow:"Featured",
     homeProjectsTitle:"A quick look at what we build.",
@@ -1026,12 +1369,21 @@ const dict = {
     prevOptimizer:"Open-source tool to tune and clean up Windows.",
     prevFcShield:"Open-source antivirus companion with threat intelligence.",
     prevView:"View details",prevView2:"View details",prevView3:"View details",prevView4:"View details",
+    feedEyebrow:"Activity Feed",
+    feedSectionTitle:"Latest releases & live updates.",
+    feedCopy:"Follow real-time milestones, releases, and community highlights across FTCloud.",
+    liveBadgeText:"LIVE FEED · 2026",
+    filterAll:"All updates",filterRelease:"Releases",filterCommunity:"Community",filterSecurity:"Security",
+    feedHint:"Interactive timeline",
+    eco1Title:"Zero Bloatware",eco1Desc:"Lightweight software engineered for speed, low memory footprint, and zero intrusive ads.",
+    eco2Title:"Transparent Code",eco2Desc:"Inspect repositories, verify security hashes, and contribute directly on GitHub.",
+    eco3Title:"Active Community",eco3Desc:"Direct support, beta testing, and feature voting with hundreds of members on Discord.",
     projEyebrow:"Our work",
     projTitle:'Projects built to <span class="gradient">make a difference.</span>',
     projCopy:"Discover the software we're working on. Visit a project to learn more, use it, or explore its source.",
     frostLabel:"Gaming · Community",frostTitle:"Frost Client",
-    frostDesc:"A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.",
-    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Community",
+    frostDesc:"A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is FTCloud's flagship and most popular community project.",
+    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Community",frostTag4:"FPS Boost",
     frostVisit:"Visit Frost Client",frostSource:"Source code",frostYoutube:"YouTube",frostTiktok:"TikTok",
     browserLabel:"Privacy · Web",browserTitle:"Private Browser",
     browserDesc:"A privacy-minded browser project with built-in ad blocking. The project aims to make everyday browsing cleaner and give users more control over their web experience.",
@@ -1045,7 +1397,7 @@ const dict = {
     optimizerWebsite:"Website",
     fcShieldLabel:"Security · Open source",
     fcShieldTitle:"FC Shield Antivirus",
-    fcShieldDesc:"One of the best free and open-source companion security tools for Windows. Built in C# / WPF (.NET 8) by FTCloud Company, FC Shield cross-checks files and URLs against leading threat-intelligence feeds — without ever uploading your files. Features include local SHA-256 file scanning against VirusTotal, MalwareBazaar, YARAify and ThreatFox, URL checking with URLhaus, RDAP/WHOIS lookup, a website blocker via the Windows hosts file, security tips, and 7 customizable themes.",
+    fcShieldDesc:"One of the best free and open-source companion security tools for Windows. Built in C# / WPF (.NET 8) by FTCloud Company, FC Shield cross-checks files and URLs against leading threat-intelligence feeds — without ever uploading your files.",
     fcShieldTag1:"Security",fcShieldTag2:"Antivirus",fcShieldTag3:"Open source",fcShieldTag4:"C# / WPF",
     fcShieldWebsite:"Website",fcShieldSource:"Source code",
     valuesEyebrow:"What matters to us",
@@ -1092,7 +1444,7 @@ const dict = {
     statProjects:"Projetos ativos",statOpen:"Open source",statBase:"Feito em Portugal",
     panelFeatureTitle:"Frost Client",panelFeatureDesc:"Cliente e launcher de Minecraft",
     panelMini1Title:"Private Browser",panelMini1Desc:"Navegação focada na privacidade",
-    panelMini2Title:"Desenvolvimento aberto",panelMini2Desc:"Explora e contribui",
+    panelMini2Title:"Windows Optimizer",panelMini2Desc:"Limpa e otimiza o desempenho do Windows",
     panelMini3Title:"FC Shield Antivirus",panelMini3Desc:"Proteção open-source para Windows",
     homeProjEyebrow:"Destaques",
     homeProjectsTitle:"Uma vista rápida do que construímos.",
@@ -1102,12 +1454,21 @@ const dict = {
     prevOptimizer:"Ferramenta open-source para afinar e limpar o Windows.",
     prevFcShield:"Antivírus open-source com inteligência de ameaças.",
     prevView:"Ver detalhes",prevView2:"Ver detalhes",prevView3:"Ver detalhes",prevView4:"Ver detalhes",
+    feedEyebrow:"Feed de Atividade",
+    feedSectionTitle:"Últimos lançamentos e novidades.",
+    feedCopy:"Acompanha em tempo real os marcos, lançamentos e destaques da comunidade FTCloud.",
+    liveBadgeText:"FEED EM DIRETO · 2026",
+    filterAll:"Todas",filterRelease:"Lançamentos",filterCommunity:"Comunidade",filterSecurity:"Segurança",
+    feedHint:"Linha temporal interativa",
+    eco1Title:"Zero Bloatware",eco1Desc:"Software leve desenhado para rapidez, baixo consumo de memória e zero anúncios intrusivos.",
+    eco2Title:"Código Transparente",eco2Desc:"Inspeciona repositórios, verifica hashes de segurança e contribui diretamente no GitHub.",
+    eco3Title:"Comunidade Ativa",eco3Desc:"Suporte direto, testes beta e votação de funcionalidades com centenas de membros no Discord.",
     projEyebrow:"O nosso trabalho",
     projTitle:'Projetos criados para <span class="gradient">fazer a diferença.</span>',
     projCopy:"Descobre o software em que estamos a trabalhar. Visita um projeto para saberes mais, usá-lo ou explorar o seu código-fonte.",
     frostLabel:"Jogos · Comunidade",frostTitle:"Frost Client",
-    frostDesc:"Um cliente e launcher de Minecraft focado em oferecer uma experiência fluida e em unir jogadores. O Frost Client é um dos principais projetos de comunidade da FTCloud.",
-    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Comunidade",
+    frostDesc:"Um cliente e launcher de Minecraft focado em oferecer uma experiência fluida e em unir jogadores. O Frost Client é o projeto principal e mais popular da FTCloud.",
+    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Comunidade",frostTag4:"Boost de FPS",
     frostVisit:"Visitar o Frost Client",frostSource:"Código-fonte",frostYoutube:"YouTube",frostTiktok:"TikTok",
     browserLabel:"Privacidade · Web",browserTitle:"Private Browser",
     browserDesc:"Um projeto de navegador focado na privacidade, com bloqueio de anúncios integrado. O objetivo é tornar a navegação do dia a dia mais limpa e dar mais controlo aos utilizadores sobre a sua experiência na web.",
@@ -1121,7 +1482,7 @@ const dict = {
     optimizerWebsite:"Website",
     fcShieldLabel:"Segurança · Open source",
     fcShieldTitle:"FC Shield Antivirus",
-    fcShieldDesc:"Uma das melhores ferramentas de segurança gratuitas e open-source para Windows. Desenvolvido em C# / WPF (.NET 8) pela FTCloud Company, o FC Shield verifica ficheiros e URLs contra as principais fontes de inteligência de ameaças — sem nunca enviar os teus ficheiros. Inclui verificação local de hashes SHA-256 contra o VirusTotal, MalwareBazaar, YARAify e ThreatFox, verificação de URLs com URLhaus, pesquisa RDAP/WHOIS, bloqueio de sites via ficheiro hosts do Windows, dicas de segurança e 7 temas personalizáveis.",
+    fcShieldDesc:"Uma das melhores ferramentas de segurança gratuitas e open-source para Windows. Desenvolvido em C# / WPF (.NET 8) pela FTCloud Company, o FC Shield verifica ficheiros e URLs contra as principais fontes de inteligência de ameaças — sem nunca enviar os teus ficheiros.",
     fcShieldTag1:"Segurança",fcShieldTag2:"Antivírus",fcShieldTag3:"Open source",fcShieldTag4:"C# / WPF",
     fcShieldWebsite:"Website",fcShieldSource:"Código-fonte",
     valuesEyebrow:"O que nos importa",
@@ -1170,12 +1531,16 @@ const NAV_IDS = {
 };
 
 function setLang(lang){
+  currentLang = lang;
   const d = dict[lang];
   Object.keys(d).forEach(id=>{
     if(id==="metaTitle"){document.getElementById("metaTitle").textContent=d[id];return;}
     if(id==="metaDesc"){document.getElementById("metaDesc").setAttribute("content",d[id]);return;}
     const el=document.getElementById(id);
     if(el) el.innerHTML=d[id];
+  });
+  document.querySelectorAll(".txt-popular").forEach(el => {
+    el.textContent = lang === "pt" ? "Mais Popular" : "Most Popular";
   });
   document.documentElement.lang = lang==="pt" ? "pt-PT" : "en-GB";
 
@@ -1196,6 +1561,7 @@ function setLang(lang){
     enBtn.setAttribute("aria-pressed",String(lang==="en"));
   }
 
+  renderFeed();
   try{ localStorage.setItem("ftcloud-lang",lang); }catch(e){}
 }
 
@@ -1205,6 +1571,76 @@ setLang(savedLang);
 
 document.getElementById("langPt").addEventListener("click",()=>setLang("pt"));
 document.getElementById("langEn").addEventListener("click",()=>setLang("en"));
+
+/* ================= Animated Counters ================= */
+function animateCounters(){
+  document.querySelectorAll(".counter").forEach(el => {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1200;
+    const start = performance.now();
+    function update(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * ease) + suffix;
+      if(progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+animateCounters();
+
+/* ================= Spotlight Card Hover ================= */
+document.querySelectorAll(".spotlight-card").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
+    card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
+  });
+});
+
+/* ================= Floating Particles Canvas ================= */
+(function initParticles(){
+  const canvas = document.getElementById("particleCanvas");
+  if(!canvas || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  let width, height, particles;
+
+  function resize(){
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    const count = Math.min(45, Math.floor(width / 28));
+    particles = Array.from({length: count}, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.8 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random() * 0.5 + 0.15
+    }));
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function draw(){
+    ctx.clearRect(0, 0, width, height);
+    for(const p of particles){
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.x < 0) p.x = width;
+      if(p.x > width) p.x = 0;
+      if(p.y < 0) p.y = height;
+      if(p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(125, 211, 252, ${p.alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
 /* ================= Mobile menu ================= */
 const menuButton=document.getElementById("menuButton");
@@ -1264,24 +1700,6 @@ document.querySelectorAll(".btn").forEach(btn=>{
     span.addEventListener("animationend", ()=>span.remove());
   });
 });
-
-/* ================= Card tilt (desktop only) ================= */
-function addTilt(selector, max){
-  document.querySelectorAll(selector).forEach(card=>{
-    card.addEventListener("mousemove", (e)=>{
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left)/r.width - 0.5;
-      const y = (e.clientY - r.top)/r.height - 0.5;
-      card.style.transform = "translateY(-4px) rotateX(" + (-y*max).toFixed(2) + "deg) rotateY(" + (x*max).toFixed(2) + "deg)";
-    });
-    card.addEventListener("mouseleave", ()=>{ card.style.transform = ""; });
-  });
-}
-if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
-  addTilt(".project-card", 2.5);
-  addTilt(".preview-card", 4);
-  addTilt(".value-card", 4);
-}
 
 /* ================= Reveal on scroll ================= */
 var revealObserver;
