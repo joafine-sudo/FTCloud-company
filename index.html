@@ -8,7 +8,7 @@
 <meta id="metaDesc" name="description" content="FTCloud Company builds community-driven software, including Frost Client, Private Browser and FC Shield Antivirus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{
@@ -354,7 +354,7 @@ section{padding:76px 0;position:relative;}
 .section-head{max-width:640px;margin-bottom:44px;}
 .section-head-flex{
   display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
-  margin-bottom:40px;
+  margin-bottom:36px;
 }
 .section-head-flex .section-head{margin-bottom:0;}
 .section-tag{
@@ -410,7 +410,83 @@ section{padding:76px 0;position:relative;}
 .preview-card:hover .preview-arrow{gap:10px;}
 
 /* ============================================
-   LIVE ACTIVITY & ANIMATION FEED (NEW)
+   COMMUNITY ACTIVITY CHART (FROM IMAGE)
+   ============================================ */
+.chart-panel{
+  border:1px solid var(--line-2);border-radius:22px;
+  background:linear-gradient(180deg, rgba(11,17,29,.92), rgba(6,10,18,.98));
+  padding:26px;box-shadow:var(--shadow);overflow:hidden;
+}
+.chart-header-bar{
+  display:grid;grid-template-columns:72px 1.35fr 2fr 120px;gap:16px;
+  padding:0 16px 14px;border-bottom:1px solid var(--line);
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;
+  color:var(--muted-2);text-transform:uppercase;letter-spacing:.08em;
+}
+.chart-rows{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.country-row{
+  display:grid;grid-template-columns:72px 1.35fr 2fr 120px;gap:16px;align-items:center;
+  padding:14px 16px;border-radius:14px;
+  border:1px solid transparent;background:rgba(255,255,255,.015);
+  transition:background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease-out);
+}
+.country-row:hover{
+  background:rgba(255,255,255,.04);border-color:var(--line-2);transform:translateX(4px);
+}
+.country-row.top-2{
+  background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12);
+}
+.pos-cell{
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.95rem;
+  display:flex;align-items:center;gap:6px;color:var(--muted);
+}
+.medal{
+  width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:.75rem;font-weight:700;color:#1a1200;
+}
+.medal-1{background:linear-gradient(135deg,#fde047,#eab308);box-shadow:0 0 12px rgba(234,179,8,.45);}
+.medal-2{background:linear-gradient(135deg,#e2e8f0,#94a3b8);box-shadow:0 0 10px rgba(148,163,184,.35);}
+.medal-3{background:linear-gradient(135deg,#fdba74,#c2410c);color:#fff;box-shadow:0 0 10px rgba(251,146,60,.35);}
+
+.country-info{display:flex;align-items:center;gap:12px;min-width:0;}
+.country-flag{
+  width:30px;height:20px;border-radius:3px;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.12);
+}
+.country-name{font-weight:700;font-size:.96rem;color:var(--text);line-height:1.25;}
+.country-cities{font-size:.76rem;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+
+.activity-cell{display:flex;flex-direction:column;gap:7px;}
+.activity-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.activity-pct{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.92rem;color:var(--text);}
+.activity-sub{font-size:.75rem;color:var(--muted-2);}
+.bar-track{
+  width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;
+}
+.bar-fill{
+  height:100%;width:0;border-radius:999px;
+  transition:width 1.1s var(--ease-out);
+}
+
+.trend-cell{display:flex;justify-content:flex-end;}
+.trend-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;
+  font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+}
+.trend-growing{
+  background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.3);
+}
+.trend-active{
+  background:rgba(14,165,233,.16);color:#38bdf8;border:1px solid rgba(14,165,233,.35);
+}
+.trend-stable{
+  background:rgba(148,163,184,.12);color:#94a3b8;border:1px solid rgba(148,163,184,.22);
+}
+
+/* ============================================
+   LIVE ACTIVITY & ANIMATION FEED
    ============================================ */
 .feed-wrapper{
   border:1px solid var(--line-2);border-radius:22px;
@@ -474,7 +550,6 @@ section{padding:76px 0;position:relative;}
 .feed-icon.release{background:rgba(125,211,252,.14);color:var(--ice);border:1px solid rgba(125,211,252,.25);}
 .feed-icon.community{background:rgba(167,139,250,.14);color:var(--violet);border:1px solid rgba(167,139,250,.25);}
 .feed-icon.security{background:rgba(251,113,133,.14);color:var(--rose);border:1px solid rgba(251,113,133,.25);}
-.feed-icon.update{background:rgba(52,211,153,.14);color:var(--emerald);border:1px solid rgba(52,211,153,.25);}
 .feed-content h4{margin:0 0 3px;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .feed-content p{margin:0;color:var(--muted);font-size:.86rem;}
 .feed-meta{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
@@ -533,7 +608,7 @@ section{padding:76px 0;position:relative;}
   display:inline-block;color:var(--muted-2);font-size:.74rem;font-weight:700;
   text-transform:uppercase;letter-spacing:.08em;
 }
-.project-body > div > p{color:var(--muted);max-width:660px;margin-bottom:18px;font-size:.96rem;}
+.project-body > div > p{color:var(--muted);max-width:680px;margin-bottom:18px;font-size:.96rem;}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
 .tag{
   padding:5px 12px;border:1px solid var(--line-2);border-radius:999px;
@@ -551,7 +626,7 @@ section{padding:76px 0;position:relative;}
 .text-link.subtle{color:#a7b3c6;font-weight:500;}
 .text-link.subtle:hover{color:var(--text);}
 
-/* ---------- Ecosystem / Stack Strip (Home) ---------- */
+/* ---------- Ecosystem Strip (Home) ---------- */
 .eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .eco-card{
   padding:24px;border-radius:18px;border:1px solid var(--line);
@@ -698,6 +773,10 @@ footer{
   .preview-grid{grid-template-columns:repeat(2,1fr);}
   .hero-card{max-width:520px;}
   .profile-card{max-width:320px;margin-inline:auto;}
+  .chart-header-bar{display:none;}
+  .country-row{grid-template-columns:56px 1fr;gap:12px;}
+  .activity-cell{grid-column:1 / -1;}
+  .trend-cell{grid-column:2;grid-row:1;justify-content:flex-end;}
 }
 @media (max-width:650px){
   .container{width:min(1160px, calc(100% - 32px));}
@@ -885,25 +964,50 @@ footer{
       </div>
     </section>
 
+    <!-- Gráfico de Atividade da Comunidade no Servidor -->
+    <section class="container" aria-labelledby="chartSectionTitle">
+      <div class="section-head-flex reveal">
+        <div class="section-head">
+          <span class="section-tag"><i class="fa-solid fa-chart-simple"></i><span id="chartEyebrow">Server Activity</span></span>
+          <h2 id="chartSectionTitle">Most active regions in the server.</h2>
+          <p id="chartCopy">Distribution of community activity by country across the server.</p>
+        </div>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span id="chartBadgeText">TOP 10 COUNTRIES</span>
+        </div>
+      </div>
+
+      <div class="chart-panel reveal spotlight-card">
+        <div class="chart-header-bar">
+          <span id="colPosition">Position</span>
+          <span id="colCountry">Country</span>
+          <span id="colActivity">Activity</span>
+          <span id="colTrend" style="text-align:right;">Trend</span>
+        </div>
+        <div class="chart-rows" id="serverChartRows"></div>
+      </div>
+    </section>
+
     <!-- Live Activity & Animation Feed -->
     <section class="container" aria-labelledby="feedSectionTitle">
       <div class="section-head-flex reveal">
         <div class="section-head">
-          <span class="section-tag"><i class="fa-solid fa-bolt"></i><span id="feedEyebrow">Activity Feed</span></span>
-          <h2 id="feedSectionTitle">Latest releases & live updates.</h2>
-          <p id="feedCopy">Follow real-time milestones, releases, and community highlights across FTCloud.</p>
+          <span class="section-tag"><i class="fa-solid fa-bolt"></i><span id="feedEyebrow">Project Updates</span></span>
+          <h2 id="feedSectionTitle">Recent project activity.</h2>
+          <p id="feedCopy">Track project milestones, open-source repositories, and community spaces.</p>
         </div>
         <div class="live-indicator">
           <span class="live-dot"></span>
-          <span id="liveBadgeText">LIVE FEED · 2026</span>
+          <span id="liveBadgeText">ACTIVE PROJECTS</span>
         </div>
       </div>
 
       <div class="feed-wrapper reveal">
         <div class="feed-toolbar">
           <div class="feed-filters" role="group" aria-label="Filter feed">
-            <button type="button" class="feed-filter-btn active" data-filter="all" id="filterAll">All updates</button>
-            <button type="button" class="feed-filter-btn" data-filter="release" id="filterRelease">Releases</button>
+            <button type="button" class="feed-filter-btn active" data-filter="all" id="filterAll">All</button>
+            <button type="button" class="feed-filter-btn" data-filter="release" id="filterRelease">Projects</button>
             <button type="button" class="feed-filter-btn" data-filter="community" id="filterCommunity">Community</button>
             <button type="button" class="feed-filter-btn" data-filter="security" id="filterSecurity">Security</button>
           </div>
@@ -917,19 +1021,19 @@ footer{
     <section class="container" style="padding-top:20px;">
       <div class="eco-grid stagger">
         <div class="eco-card spotlight-card reveal">
-          <i class="fa-solid fa-feather-pointed"></i>
-          <h3 id="eco1Title">Zero Bloatware</h3>
-          <p id="eco1Desc">Lightweight software engineered for speed, low memory footprint, and zero intrusive ads.</p>
+          <i class="fa-solid fa-code-branch"></i>
+          <h3 id="eco1Title">Open Source</h3>
+          <p id="eco1Desc">Project repositories shared openly so users can inspect code and contribute.</p>
         </div>
         <div class="eco-card spotlight-card reveal">
-          <i class="fa-brands fa-github"></i>
-          <h3 id="eco2Title">Transparent Code</h3>
-          <p id="eco2Desc">Inspect repositories, verify security hashes, and contribute directly on GitHub.</p>
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3 id="eco2Title">User Control</h3>
+          <p id="eco2Desc">Tools designed around privacy, transparency, and practical everyday use.</p>
         </div>
         <div class="eco-card spotlight-card reveal">
           <i class="fa-brands fa-discord"></i>
-          <h3 id="eco3Title">Active Community</h3>
-          <p id="eco3Desc">Direct support, beta testing, and feature voting with hundreds of members on Discord.</p>
+          <h3 id="eco3Title">Community Driven</h3>
+          <p id="eco3Desc">Feedback from players and users helps shape features and improvements.</p>
         </div>
       </div>
     </section>
@@ -959,8 +1063,8 @@ footer{
               <div class="project-header-line">
                 <h3 id="frostTitle">Frost Client</h3>
               </div>
-              <p id="frostDesc">A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is FTCloud's flagship and most popular community project.</p>
-              <div class="tags"><span class="tag" id="frostTag1">Minecraft</span><span class="tag" id="frostTag2">Launcher</span><span class="tag" id="frostTag3">Community</span><span class="tag" id="frostTag4">FPS Boost</span></div>
+              <p id="frostDesc">A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.</p>
+              <div class="tags"><span class="tag" id="frostTag1">Minecraft</span><span class="tag" id="frostTag2">Launcher</span><span class="tag" id="frostTag3">Community</span></div>
               <div class="project-links">
                 <a class="text-link" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer"><span id="frostVisit">Visit Frost Client</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 <a class="text-link subtle" href="https://github.com/joafine-sudo/frostapp" target="_blank" rel="noopener noreferrer"><span id="frostSource">Source code</span><i class="fa-brands fa-github"></i></a>
@@ -1023,7 +1127,7 @@ footer{
             <div>
               <span class="project-label" id="fcShieldLabel">Security · Open source</span>
               <div class="project-header-line"><h3 id="fcShieldTitle">FC Shield Antivirus</h3></div>
-              <p id="fcShieldDesc">One of the best free and open-source companion security tools for Windows. Built in C# / WPF (.NET 8) by FTCloud Company, FC Shield cross-checks files and URLs against leading threat-intelligence feeds — without ever uploading your files.</p>
+              <p id="fcShieldDesc">An open-source companion security tool for Windows built in C# / WPF (.NET 8) by FTCloud Company. FC Shield checks files and URLs against threat-intelligence sources without uploading your files, including SHA-256 hash lookups, URL checks, RDAP/WHOIS lookup, hosts-based blocking, security tips, and customizable themes.</p>
               <div class="tags"><span class="tag" id="fcShieldTag1">Security</span><span class="tag" id="fcShieldTag2">Antivirus</span><span class="tag" id="fcShieldTag3">Open source</span><span class="tag" id="fcShieldTag4">C# / WPF</span></div>
               <div class="project-links">
                 <a class="text-link" href="https://joafine-sudo.github.io/FC-Shield/" target="_blank" rel="noopener noreferrer"><span id="fcShieldWebsite">Website</span><i class="fa-solid fa-globe"></i></a>
@@ -1203,7 +1307,10 @@ function showPage(name, opts){
   }
 
   observeReveals();
-  if(name === "home") animateCounters();
+  if(name === "home"){
+    animateCounters();
+    animateBars();
+  }
 }
 
 function getHash(){
@@ -1234,34 +1341,180 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 });
 
+/* ================= SERVER ACTIVITY CHART DATA (FROM IMAGE) ================= */
+const serverCountries = [
+  {
+    pos: 1, medal: "1", top2: false,
+    en: "Thailand", pt: "Tailândia",
+    cities: "Bangkok · Chiang Mai · Phuket",
+    pct: 30.6, trend: "growing",
+    barGrad: "linear-gradient(90deg, #f59e0b, #fbbf24)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#ed1c24"/><rect y="3.33" width="30" height="13.33" fill="#fff"/><rect y="6.66" width="30" height="6.66" fill="#241d4f"/></svg>`
+  },
+  {
+    pos: 2, medal: "2", top2: true,
+    en: "Poland", pt: "Polónia",
+    cities: "Warsaw · Kraków · Gdańsk",
+    pct: 18.3, trend: "growing",
+    barGrad: "linear-gradient(90deg, #cbd5e1, #f8fafc)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg>`
+  },
+  {
+    pos: 3, medal: "3", top2: false,
+    en: "Portugal", pt: "Portugal",
+    cities: "Lisbon · Porto · Braga",
+    pct: 13.7, trend: "active",
+    barGrad: "linear-gradient(90deg, #ea580c, #f59e0b)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#da020e"/><rect x="12" width="18" height="20" fill="#00853f"/><circle cx="12" cy="10" r="4.5" fill="#fbd600"/><circle cx="12" cy="10" r="2.3" fill="#da020e"/></svg>`
+  },
+  {
+    pos: 4, medal: "", top2: false,
+    en: "Scotland", pt: "Escócia",
+    cities: "Edinburgh · Glasgow · Aberdeen",
+    pct: 8.9, trend: "growing",
+    barGrad: "linear-gradient(90deg, #2563eb, #8b5cf6)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#005eb8"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="3.2"/></svg>`
+  },
+  {
+    pos: 5, medal: "", top2: false,
+    en: "Canada", pt: "Canadá",
+    cities: "Toronto · Vancouver · Montreal",
+    pct: 7.7, trend: "stable",
+    barGrad: "linear-gradient(90deg, #0ea5e9, #8b5cf6)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="7.5" height="20" fill="#d80621"/><rect x="7.5" width="15" height="20" fill="#fff"/><rect x="22.5" width="7.5" height="20" fill="#d80621"/><circle cx="15" cy="10" r="3.2" fill="#d80621"/></svg>`
+  },
+  {
+    pos: 6, medal: "", top2: false,
+    en: "Pakistan", pt: "Paquistão",
+    cities: "Karachi · Lahore · Islamabad",
+    pct: 6.9, trend: "growing",
+    barGrad: "linear-gradient(90deg, #10b981, #8b5cf6)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect x="7.5" width="22.5" height="20" fill="#01411c"/><rect width="7.5" height="20" fill="#fff"/><circle cx="19" cy="10" r="4.5" fill="#fff"/><circle cx="20.4" cy="8.8" r="4" fill="#01411c"/></svg>`
+  },
+  {
+    pos: 7, medal: "", top2: false,
+    en: "England", pt: "Inglaterra",
+    cities: "London · Manchester · Birmingham",
+    pct: 5.9, trend: "stable",
+    barGrad: "linear-gradient(90deg, #0ea5e9, #8b5cf6)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#ce1124"/><rect y="8" width="30" height="4" fill="#ce1124"/></svg>`
+  },
+  {
+    pos: 8, medal: "", top2: false,
+    en: "Brazil", pt: "Brasil",
+    cities: "São Paulo · Rio de Janeiro · Brasília",
+    pct: 5.3, trend: "growing",
+    barGrad: "linear-gradient(90deg, #10b981, #6366f1)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.5 27.5,10 15,17.5 2.5,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg>`
+  },
+  {
+    pos: 9, medal: "", top2: false,
+    en: "Russia", pt: "Rússia",
+    cities: "Moscow · Saint Petersburg · Novosibirsk",
+    pct: 2.1, trend: "stable",
+    barGrad: "linear-gradient(90deg, #0ea5e9, #8b5cf6)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="6.66" fill="#fff"/><rect y="6.66" width="30" height="6.66" fill="#0039a6"/><rect y="13.33" width="30" height="6.66" fill="#d52b1e"/></svg>`
+  },
+  {
+    pos: 10, medal: "", top2: false,
+    en: "Chile", pt: "Chile",
+    cities: "Santiago · Valparaíso · Concepción",
+    pct: 0.3, trend: "growing",
+    barGrad: "linear-gradient(90deg, #0ea5e9, #10b981)",
+    flagSvg: `<svg class="country-flag" viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><polygon points="5,2.2 5.9,4.3 8.2,4.5 6.4,6 7,8.2 5,7 3,8.2 3.6,6 1.8,4.5 4.1,4.3" fill="#fff"/></svg>`
+  }
+];
+
+let currentLang = "en";
+
+function renderServerChart(){
+  const container = document.getElementById("serverChartRows");
+  if(!container) return;
+
+  const ofCommunityText = currentLang === "pt" ? "da comunidade" : "of community";
+  const trendLabels = {
+    growing: { icon: "fa-arrow-trend-up", text: currentLang === "pt" ? "A crescer" : "Growing", cls: "trend-growing" },
+    active:  { icon: "fa-fire", text: currentLang === "pt" ? "Ativo" : "Active", cls: "trend-active" },
+    stable:  { icon: "fa-minus", text: currentLang === "pt" ? "Estável" : "Stable", cls: "trend-stable" }
+  };
+
+  // Escala visual para barras (máx ~100% da barra para o 1º lugar)
+  const maxPct = 30.6;
+
+  container.innerHTML = serverCountries.map(c => {
+    const tr = trendLabels[c.trend];
+    const barWidth = Math.max(2, (c.pct / maxPct) * 100).toFixed(1);
+    const posHtml = c.medal
+      ? `<span class="medal medal-${c.medal}">${c.medal}</span>`
+      : `<span>#${c.pos}</span>`;
+
+    return `
+      <div class="country-row ${c.top2 ? "top-2" : ""}">
+        <div class="pos-cell">${posHtml}</div>
+        <div class="country-info">
+          ${c.flagSvg}
+          <div style="min-width:0;">
+            <div class="country-name">${currentLang === "pt" ? c.pt : c.en}</div>
+            <div class="country-cities"><i class="fa-solid fa-location-dot" style="font-size:.68rem;margin-right:3px;"></i>${c.cities}</div>
+          </div>
+        </div>
+        <div class="activity-cell">
+          <div class="activity-top">
+            <span class="activity-pct">${c.pct.toFixed(1)}%</span>
+            <span class="activity-sub">${ofCommunityText}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" data-width="${barWidth}%" style="background:${c.barGrad};"></div>
+          </div>
+        </div>
+        <div class="trend-cell">
+          <span class="trend-pill ${tr.cls}"><i class="fa-solid ${tr.icon}"></i>${tr.text}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  animateBars();
+}
+
+function animateBars(){
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".bar-fill").forEach(bar => {
+      const targetW = bar.dataset.width;
+      bar.style.width = "0%";
+      setTimeout(() => { bar.style.width = targetW; }, 80);
+    });
+  });
+}
+
 /* ================= FEED DATA & RENDER ================= */
 const feedData = {
   en: [
     {
       type: "release",
       icon: "fa-cube",
-      title: "Frost Client Launcher & macOS Installer",
+      title: "Frost Client",
       badge: "Most Popular",
-      desc: "Improved launcher performance, faster startup times, and native cross-platform support.",
-      time: "Recent · v2.4",
-      tag: "Release"
+      desc: "Minecraft client and launcher focused on a smooth player experience and community.",
+      time: "Flagship",
+      tag: "Project"
     },
     {
       type: "community",
-      icon: "fa-users",
-      title: "700+ Members on Frost Client Discord",
+      icon: "fa-globe",
+      title: "Global Server Activity",
       badge: "",
-      desc: "Our community continues to grow across Europe and Brazil with active testing and feedback.",
-      time: "Milestone",
+      desc: "Thailand, Poland, and Portugal lead the top 10 countries in community activity.",
+      time: "Top 10",
       tag: "Community"
     },
     {
       type: "security",
       icon: "fa-virus-slash",
-      title: "FC Shield Antivirus (.NET 8 / WPF)",
+      title: "FC Shield Antivirus",
       badge: "",
-      desc: "Added local SHA-256 verification against VirusTotal, MalwareBazaar, YARAify, and URLhaus.",
-      time: "Security Update",
+      desc: "Open-source Windows security companion built in C# / WPF (.NET 8) with threat-intelligence checks.",
+      time: "Open Source",
       tag: "Security"
     },
     {
@@ -1269,37 +1522,37 @@ const feedData = {
       icon: "fa-shield-halved",
       title: "Private Browser & Windows Optimizer",
       badge: "",
-      desc: "Cleaner ad-blocking rules and lightweight system tweaks published open-source on GitHub.",
+      desc: "Open-source tools focused on cleaner web browsing and Windows system tuning.",
       time: "Open Source",
-      tag: "Release"
+      tag: "Project"
     }
   ],
   pt: [
     {
       type: "release",
       icon: "fa-cube",
-      title: "Frost Client Launcher e Instalador macOS",
+      title: "Frost Client",
       badge: "Mais Popular",
-      desc: "Melhor desempenho do launcher, arranque mais rápido e suporte nativo multiplataforma.",
-      time: "Recente · v2.4",
-      tag: "Lançamento"
+      desc: "Cliente e launcher de Minecraft focado numa experiência fluida e na comunidade.",
+      time: "Principal",
+      tag: "Projeto"
     },
     {
       type: "community",
-      icon: "fa-users",
-      title: "+700 Membros no Discord do Frost Client",
+      icon: "fa-globe",
+      title: "Atividade Global no Servidor",
       badge: "",
-      desc: "A nossa comunidade continua a crescer na Europa e no Brasil com testes ativos e feedback.",
-      time: "Marco",
+      desc: "Tailândia, Polónia e Portugal lideram o top 10 de países mais ativos na comunidade.",
+      time: "Top 10",
       tag: "Comunidade"
     },
     {
       type: "security",
       icon: "fa-virus-slash",
-      title: "FC Shield Antivirus (.NET 8 / WPF)",
+      title: "FC Shield Antivirus",
       badge: "",
-      desc: "Verificação local de hashes SHA-256 com VirusTotal, MalwareBazaar, YARAify e URLhaus.",
-      time: "Segurança",
+      desc: "Ferramenta de segurança open-source para Windows em C# / WPF (.NET 8) com verificação de ameaças.",
+      time: "Open Source",
       tag: "Segurança"
     },
     {
@@ -1307,15 +1560,14 @@ const feedData = {
       icon: "fa-shield-halved",
       title: "Private Browser e Windows Optimizer",
       badge: "",
-      desc: "Novas regras de bloqueio de anúncios e otimizações leves publicadas em open-source no GitHub.",
+      desc: "Projetos open-source focados em navegação mais limpa e otimização do Windows.",
       time: "Open Source",
-      tag: "Lançamento"
+      tag: "Projeto"
     }
   ]
 };
 
 let currentFilter = "all";
-let currentLang = "en";
 
 function renderFeed(){
   const list = document.getElementById("feedList");
@@ -1369,21 +1621,26 @@ const dict = {
     prevOptimizer:"Open-source tool to tune and clean up Windows.",
     prevFcShield:"Open-source antivirus companion with threat intelligence.",
     prevView:"View details",prevView2:"View details",prevView3:"View details",prevView4:"View details",
-    feedEyebrow:"Activity Feed",
-    feedSectionTitle:"Latest releases & live updates.",
-    feedCopy:"Follow real-time milestones, releases, and community highlights across FTCloud.",
-    liveBadgeText:"LIVE FEED · 2026",
-    filterAll:"All updates",filterRelease:"Releases",filterCommunity:"Community",filterSecurity:"Security",
+    chartEyebrow:"Server Activity",
+    chartSectionTitle:"Most active regions in the server.",
+    chartCopy:"Distribution of community activity by country across the server.",
+    chartBadgeText:"TOP 10 COUNTRIES",
+    colPosition:"Position",colCountry:"Country",colActivity:"Activity",colTrend:"Trend",
+    feedEyebrow:"Project Updates",
+    feedSectionTitle:"Recent project activity.",
+    feedCopy:"Track project milestones, open-source repositories, and community spaces.",
+    liveBadgeText:"ACTIVE PROJECTS",
+    filterAll:"All",filterRelease:"Projects",filterCommunity:"Community",filterSecurity:"Security",
     feedHint:"Interactive timeline",
-    eco1Title:"Zero Bloatware",eco1Desc:"Lightweight software engineered for speed, low memory footprint, and zero intrusive ads.",
-    eco2Title:"Transparent Code",eco2Desc:"Inspect repositories, verify security hashes, and contribute directly on GitHub.",
-    eco3Title:"Active Community",eco3Desc:"Direct support, beta testing, and feature voting with hundreds of members on Discord.",
+    eco1Title:"Open Source",eco1Desc:"Project repositories shared openly so users can inspect code and contribute.",
+    eco2Title:"User Control",eco2Desc:"Tools designed around privacy, transparency, and practical everyday use.",
+    eco3Title:"Community Driven",eco3Desc:"Feedback from players and users helps shape features and improvements.",
     projEyebrow:"Our work",
     projTitle:'Projects built to <span class="gradient">make a difference.</span>',
     projCopy:"Discover the software we're working on. Visit a project to learn more, use it, or explore its source.",
     frostLabel:"Gaming · Community",frostTitle:"Frost Client",
-    frostDesc:"A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is FTCloud's flagship and most popular community project.",
-    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Community",frostTag4:"FPS Boost",
+    frostDesc:"A Minecraft client and launcher focused on delivering a smooth experience and bringing players together. Frost Client is one of FTCloud's main community projects.",
+    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Community",
     frostVisit:"Visit Frost Client",frostSource:"Source code",frostYoutube:"YouTube",frostTiktok:"TikTok",
     browserLabel:"Privacy · Web",browserTitle:"Private Browser",
     browserDesc:"A privacy-minded browser project with built-in ad blocking. The project aims to make everyday browsing cleaner and give users more control over their web experience.",
@@ -1397,7 +1654,7 @@ const dict = {
     optimizerWebsite:"Website",
     fcShieldLabel:"Security · Open source",
     fcShieldTitle:"FC Shield Antivirus",
-    fcShieldDesc:"One of the best free and open-source companion security tools for Windows. Built in C# / WPF (.NET 8) by FTCloud Company, FC Shield cross-checks files and URLs against leading threat-intelligence feeds — without ever uploading your files.",
+    fcShieldDesc:"An open-source companion security tool for Windows built in C# / WPF (.NET 8) by FTCloud Company. FC Shield checks files and URLs against threat-intelligence sources without uploading your files, including SHA-256 hash lookups, URL checks, RDAP/WHOIS lookup, hosts-based blocking, security tips, and customizable themes.",
     fcShieldTag1:"Security",fcShieldTag2:"Antivirus",fcShieldTag3:"Open source",fcShieldTag4:"C# / WPF",
     fcShieldWebsite:"Website",fcShieldSource:"Source code",
     valuesEyebrow:"What matters to us",
@@ -1454,21 +1711,26 @@ const dict = {
     prevOptimizer:"Ferramenta open-source para afinar e limpar o Windows.",
     prevFcShield:"Antivírus open-source com inteligência de ameaças.",
     prevView:"Ver detalhes",prevView2:"Ver detalhes",prevView3:"Ver detalhes",prevView4:"Ver detalhes",
-    feedEyebrow:"Feed de Atividade",
-    feedSectionTitle:"Últimos lançamentos e novidades.",
-    feedCopy:"Acompanha em tempo real os marcos, lançamentos e destaques da comunidade FTCloud.",
-    liveBadgeText:"FEED EM DIRETO · 2026",
-    filterAll:"Todas",filterRelease:"Lançamentos",filterCommunity:"Comunidade",filterSecurity:"Segurança",
+    chartEyebrow:"Atividade no Servidor",
+    chartSectionTitle:"Países mais ativos no servidor.",
+    chartCopy:"Distribuição da atividade da comunidade por país no servidor.",
+    chartBadgeText:"TOP 10 PAÍSES",
+    colPosition:"Posição",colCountry:"País",colActivity:"Atividade",colTrend:"Tendência",
+    feedEyebrow:"Atualizações",
+    feedSectionTitle:"Atividade recente nos projetos.",
+    feedCopy:"Acompanha os projetos, repositórios open-source e espaços da comunidade.",
+    liveBadgeText:"PROJETOS ATIVOS",
+    filterAll:"Todas",filterRelease:"Projetos",filterCommunity:"Comunidade",filterSecurity:"Segurança",
     feedHint:"Linha temporal interativa",
-    eco1Title:"Zero Bloatware",eco1Desc:"Software leve desenhado para rapidez, baixo consumo de memória e zero anúncios intrusivos.",
-    eco2Title:"Código Transparente",eco2Desc:"Inspeciona repositórios, verifica hashes de segurança e contribui diretamente no GitHub.",
-    eco3Title:"Comunidade Ativa",eco3Desc:"Suporte direto, testes beta e votação de funcionalidades com centenas de membros no Discord.",
+    eco1Title:"Open Source",eco1Desc:"Repositórios partilhados abertamente para inspeção de código e contribuições.",
+    eco2Title:"Controlo do Utilizador",eco2Desc:"Ferramentas focadas em privacidade, transparência e utilidade no dia a dia.",
+    eco3Title:"Comunidade em 1º Lugar",eco3Desc:"O feedback dos jogadores e utilizadores ajuda a orientar melhorias.",
     projEyebrow:"O nosso trabalho",
     projTitle:'Projetos criados para <span class="gradient">fazer a diferença.</span>',
     projCopy:"Descobre o software em que estamos a trabalhar. Visita um projeto para saberes mais, usá-lo ou explorar o seu código-fonte.",
     frostLabel:"Jogos · Comunidade",frostTitle:"Frost Client",
-    frostDesc:"Um cliente e launcher de Minecraft focado em oferecer uma experiência fluida e em unir jogadores. O Frost Client é o projeto principal e mais popular da FTCloud.",
-    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Comunidade",frostTag4:"Boost de FPS",
+    frostDesc:"Um cliente e launcher de Minecraft focado em oferecer uma experiência fluida e em unir jogadores. O Frost Client é um dos principais projetos de comunidade da FTCloud.",
+    frostTag1:"Minecraft",frostTag2:"Launcher",frostTag3:"Comunidade",
     frostVisit:"Visitar o Frost Client",frostSource:"Código-fonte",frostYoutube:"YouTube",frostTiktok:"TikTok",
     browserLabel:"Privacidade · Web",browserTitle:"Private Browser",
     browserDesc:"Um projeto de navegador focado na privacidade, com bloqueio de anúncios integrado. O objetivo é tornar a navegação do dia a dia mais limpa e dar mais controlo aos utilizadores sobre a sua experiência na web.",
@@ -1482,7 +1744,7 @@ const dict = {
     optimizerWebsite:"Website",
     fcShieldLabel:"Segurança · Open source",
     fcShieldTitle:"FC Shield Antivirus",
-    fcShieldDesc:"Uma das melhores ferramentas de segurança gratuitas e open-source para Windows. Desenvolvido em C# / WPF (.NET 8) pela FTCloud Company, o FC Shield verifica ficheiros e URLs contra as principais fontes de inteligência de ameaças — sem nunca enviar os teus ficheiros.",
+    fcShieldDesc:"Uma ferramenta de segurança open-source para Windows desenvolvida em C# / WPF (.NET 8) pela FTCloud Company. O FC Shield verifica ficheiros e URLs contra fontes de inteligência de ameaças sem enviar os teus ficheiros, incluindo pesquisa SHA-256, verificação de URLs, consulta RDAP/WHOIS, bloqueio via hosts, dicas de segurança e temas personalizáveis.",
     fcShieldTag1:"Segurança",fcShieldTag2:"Antivírus",fcShieldTag3:"Open source",fcShieldTag4:"C# / WPF",
     fcShieldWebsite:"Website",fcShieldSource:"Código-fonte",
     valuesEyebrow:"O que nos importa",
@@ -1561,6 +1823,7 @@ function setLang(lang){
     enBtn.setAttribute("aria-pressed",String(lang==="en"));
   }
 
+  renderServerChart();
   renderFeed();
   try{ localStorage.setItem("ftcloud-lang",lang); }catch(e){}
 }
@@ -1709,6 +1972,7 @@ function observeReveals(){
       entries.forEach(entry=>{
         if(entry.isIntersecting){
           entry.target.classList.add("visible");
+          if(entry.target.classList.contains("chart-panel")) animateBars();
           revealObserver.unobserve(entry.target);
         }
       });
